@@ -9,7 +9,7 @@
     // Configuration
     const CONFIG = {
         // Use absolute path for XAMPP - adjust folder name if needed
-        apiEndpoint: window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '') + '/send-email.php',
+        apiEndpoint: '/backend/send-email.php',
         thankYouPage: './thank-you.html'
     };
 
@@ -336,7 +336,7 @@
 
             const digits = phoneVal.replace(/\D/g, '').slice(-10);
             currentOtp   = String(Math.floor(1000 + Math.random() * 9000));
-            const url    = `./send-otp.php?number=${encodeURIComponent(digits)}&message=${encodeURIComponent(currentOtp)}`;
+            const url    = `/backend/send-otp.php?number=${encodeURIComponent(digits)}&message=${encodeURIComponent(currentOtp)}`;
 
             console.log('Sending OTP to:', digits);
 

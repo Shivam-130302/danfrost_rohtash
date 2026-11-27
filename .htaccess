@@ -7,11 +7,20 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_URI} \.html$
 RewriteRule ^([^/]+)\.html$ /$1 [R=301,L]
 
-# ── 3. Serve clean URL /page as /page.html  (only when the file isn't already present)
+# ── 3. Serve real files and directories as-is (covers backend/ PHP files)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── 4. Serve root / as frontend/index.html
+RewriteRule ^$ frontend/index.html [L]
+
+# ── 5. Rewrite static asset paths to frontend/
+RewriteRule ^(assets|images)/(.*)$ frontend/$1/$2 [L]
+
+# ── 6. Serve clean URL /page as frontend/page.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.[^/]+$
-RewriteRule ^(.+)$ $1.html [L]
+RewriteRule ^([^/.]+)$ frontend/$1.html [L]
 
-# ── 4. Serve / as index.html
 DirectoryIndex index.html

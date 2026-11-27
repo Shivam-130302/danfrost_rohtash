@@ -55,7 +55,7 @@
     submitButtons.forEach(function (b) { b.disabled = true; });
 
     try {
-      var resp = await fetch('./send.php', {
+      var resp = await fetch('/backend/send.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
