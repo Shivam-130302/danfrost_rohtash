@@ -1,0 +1,4357 @@
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] === NEW FORM SUBMISSION ===
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Request Method: POST
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Request URI: /send-email.php
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Raw Input: {"name":"Prathamesh Prashant Raut","email":"111975prathamesh@gmail.com","phone":"08554044682","message":"yc"}
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Parsed Data: {"name":"Prathamesh Prashant Raut","email":"111975prathamesh@gmail.com","phone":"08554044682","message":"yc"}
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Name: Prathamesh Prashant Raut | Email: 111975prathamesh@gmail.com | Phone: 08554044682
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Message: yc
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] ✓ Validation passed
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Sending admin email to rohtash@danfrost.in...
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] ✓ SMTP connection established
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Response: 220 smtp.gmail.com ESMTP d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:18:34 UTC] [2026-02-27 05:18:34] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Response: 250 2.1.0 OK d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Command: RCPT TO:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Response: 250 2.1.5 OK d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:35 UTC] [2026-02-27 05:18:35] SMTP Command: DATA
+
+[27-Feb-2026 05:18:36 UTC] [2026-02-27 05:18:36] SMTP Response: 354 Go ahead d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:36 UTC] [2026-02-27 05:18:36] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Danfrost Admin <rohtash@danfrost.in>
+Subject: 🔔 New Contact: Prathamesh Prashant Raut
+Reply-To: 111975prathamesh@gmail.com
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+        }
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .info-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        .message-section {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            margin: 25px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .metadata {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 13px;
+        }
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            color: #475569;
+            text-align: right;
+        }
+        .footer {
+            background: #f8fafb;
+            padding: 25px 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 8px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #0078B8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header, .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="header-icon">📧</div>
+            <h1>New Enquiry Received!</h1>
+            <p>Someone is interested in your products/services</p>
+            <div class="badge">⚡ Priority: High</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">👤 Full Name</div>
+                    <div class="info-value">Prathamesh Prashant Raut</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📧 Email Address</div>
+                    <div class="info-value">
+                        <a href="mailto:111975prathamesh@gmail.com">111975prathamesh@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📱 Phone Number</div>
+                    <div class="info-value">
+                        <a href="tel:8554044682">8554044682</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">🎯 Product Interest</div>
+                    <div class="info-value">Contact Form Submission</div>
+                </div>
+            </div>
+            
+            
+            <div class="message-section">
+                <div class="message-label">💬 Customer Message</div>
+                <div class="message-text">yc</div>
+            </div>
+            
+            
+            <div class="metadata">
+                <div class="meta-row">
+                    <span class="meta-label">🕒 Received On</span>
+                    <span class="meta-value">27 Feb 2026, 05:18 AM</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">🌐 IP Address</span>
+                    <span class="meta-value">122.170.198.87</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">💻 Browser</span>
+                    <span class="meta-value">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...</span>
+                </div>
+            </div>
+            
+            <center>
+                <a href="mailto:111975prathamesh@gmail.com" class="cta-button">Reply to Customer ➜</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">Danfrost Private Limited</div>
+            <p>This is an automated notification from your website contact form.</p>
+            <p style="margin-top: 8px;">B-114, Mohammadpur, New Delhi 110066, India</p>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Response: 250 2.0.0 OK  1772169543 d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Command: QUIT
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Response: 221 2.0.0 closing connection d9443c01a7336-2adfb5b148bsm53463555ad.10 - gsmtp
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] ✓ Email sent successfully via SMTP to rohtash@danfrost.in
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] Sending customer email to 111975prathamesh@gmail.com...
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] ✓ SMTP connection established
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Response: 220 smtp.gmail.com ESMTP 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:18:37 UTC] [2026-02-27 05:18:37] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Response: 250 2.1.0 OK 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:38 UTC] [2026-02-27 05:18:38] SMTP Command: RCPT TO:<111975prathamesh@gmail.com>
+
+[27-Feb-2026 05:18:39 UTC] [2026-02-27 05:18:39] SMTP Response: 250 2.1.5 OK 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:39 UTC] [2026-02-27 05:18:39] SMTP Command: DATA
+
+[27-Feb-2026 05:18:39 UTC] [2026-02-27 05:18:39] SMTP Response: 354 Go ahead 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:39 UTC] [2026-02-27 05:18:39] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Prathamesh Prashant Raut <111975prathamesh@gmail.com>
+Subject: Thank You for Contacting Danfrost!
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .content {
+            padding: 45px 35px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .main-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+            margin: 30px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e8ed;
+        }
+        .info-card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .info-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .info-card-value {
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .info-card-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #bae6fd;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .contact-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 120, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        .highlight-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .highlight-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .highlight-text {
+            color: #78350f;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .footer {
+            background: linear-gradient(to bottom, #f8fafb, #f1f5f9);
+            padding: 35px;
+            text-align: center;
+            border-top: 3px solid #e1e8ed;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 15px;
+        }
+        .footer-tagline {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .footer-address {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #0078B8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 36px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header, .content { padding: 30px 20px; }
+            .info-cards,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="check-icon">✅</div>
+            <h1>Thank You for Contacting Us!</h1>
+            <p>Your enquiry has been successfully received</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Hello Prathamesh Prashant Raut! 👋</div>
+            
+            <div class="main-text">
+                Thank you for reaching out to <strong>Danfrost Private Limited</strong>. We appreciate your interest in our products and services.
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">⚡</div>
+                <div class="highlight-text">
+                    Our team will review your enquiry and get back to you within <strong>24 hours</strong>.
+                </div>
+            </div>
+            
+            
+            <div class="message-box">
+                <div class="message-label">📋 Your Message</div>
+                <div class="message-text">yc</div>
+            </div>
+            
+            
+            <div class="contact-section">
+                <div class="contact-title">Contact Information</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">B-114, Mohammadpur<br>New Delhi 110066</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:9811308829">9811308829</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:Rohtash@danfrost.in">Rohtash@danfrost.in</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Working Hours</div>
+                            <div class="contact-value">Mon-Sat<br>9:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">💧</div>
+                    <div class="info-card-label">Water Solutions</div>
+                    <div class="info-card-value">RO & Water Systems</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🍽️</div>
+                    <div class="info-card-label">Kitchen Equipment</div>
+                    <div class="info-card-value">Commercial Grade</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🔧</div>
+                    <div class="info-card-label">Spare Parts</div>
+                    <div class="info-card-value">Genuine & Quality</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">⚙️</div>
+                    <div class="info-card-label">Service</div>
+                    <div class="info-card-value">Expert Support</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="mailto:Rohtash@danfrost.in" class="cta-button">Reply to This Email ➜</a>
+            </div>
+            
+            <div class="main-text" style="margin-top: 30px;">
+                If you have any urgent queries, feel free to call us directly at <strong><a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a></strong>.
+            </div>
+            
+            <div class="main-text" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e1e8ed;">
+                <strong>Best regards,</strong><br>
+                The Danfrost Team
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">DANFROST</div>
+            <div class="footer-tagline">Your Trusted Partner in Water & Kitchen Solutions</div>
+            
+            <div class="footer-address">
+                <strong>Danfrost Private Limited</strong><br>
+                B-114, Mohammadpur, New Delhi 110066, India<br>
+                Phone: <a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a><br>
+                Email: <a href="mailto:Rohtash@danfrost.in" style="color: #0078B8; text-decoration: none;">Rohtash@danfrost.in</a>
+            </div>
+            
+            <div class="footer-note">
+                © 2026 Danfrost Private Limited. All Rights Reserved.<br>
+                You received this email because you submitted an enquiry on our website.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] SMTP Response: 250 2.0.0 OK  1772169547 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] SMTP Command: QUIT
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] SMTP Response: 221 2.0.0 closing connection 41be03b00d2f7-c70fa8482d3sm3399816a12.33 - gsmtp
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] ✓ Email sent successfully via SMTP to 111975prathamesh@gmail.com
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] ✓✓✓ SUCCESS - Emails sent!
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] Admin email: SENT
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] Customer email: SENT
+
+[27-Feb-2026 05:18:40 UTC] [2026-02-27 05:18:40] === END SUBMISSION ===
+
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] === NEW FORM SUBMISSION ===
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Request Method: POST
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Request URI: /send-email.php
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Raw Input: {"name":"9911308829","email":"r@r","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Parsed Data: {"name":"9911308829","email":"r@r","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Name: 9911308829 | Email: r@r | Phone: 9911308829
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] Message: sdf
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] ERROR: Invalid email
+
+[27-Feb-2026 05:37:58 UTC] [2026-02-27 05:37:58] VALIDATION FAILED: Please enter a valid email address
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] === NEW FORM SUBMISSION ===
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Request Method: POST
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Request URI: /send-email.php
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Raw Input: {"name":"9911308829","email":"r@r","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Parsed Data: {"name":"9911308829","email":"r@r","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Name: 9911308829 | Email: r@r | Phone: 9911308829
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] Message: sdf
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] ERROR: Invalid email
+
+[27-Feb-2026 05:38:06 UTC] [2026-02-27 05:38:06] VALIDATION FAILED: Please enter a valid email address
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] === NEW FORM SUBMISSION ===
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Request Method: POST
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Request URI: /send-email.php
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Raw Input: {"name":"9911308829","email":"r@r.in","phone":"9911308829","message":"sdf","subject":"Contact Form Submission"}
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Parsed Data: {"name":"9911308829","email":"r@r.in","phone":"9911308829","message":"sdf","subject":"Contact Form Submission"}
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Name: 9911308829 | Email: r@r.in | Phone: 9911308829
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] === NEW FORM SUBMISSION ===
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Message: sdf
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Request Method: POST
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Request URI: /send-email.php
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] ✓ Validation passed
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Sending admin email to rohtash@danfrost.in...
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Raw Input: {"name":"9911308829","email":"r@r.in","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Parsed Data: {"name":"9911308829","email":"r@r.in","phone":"9911308829","message":"sdf"}
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Name: 9911308829 | Email: r@r.in | Phone: 9911308829
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Message: sdf
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] ✓ Validation passed
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Sending admin email to rohtash@danfrost.in...
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] ✓ SMTP connection established
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] ✓ SMTP connection established
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 220 smtp.gmail.com ESMTP 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 220 smtp.gmail.com ESMTP d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:38:18 UTC] [2026-02-27 05:38:18] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 250 2.1.0 OK 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: RCPT TO:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Response: 250 2.1.0 OK d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:19 UTC] [2026-02-27 05:38:19] SMTP Command: RCPT TO:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Response: 250 2.1.5 OK 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Command: DATA
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Response: 250 2.1.5 OK d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Command: DATA
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Response: 354 Go ahead 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Danfrost Admin <rohtash@danfrost.in>
+Subject: 🔔 New Contact: 9911308829
+Reply-To: r@r.in
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+        }
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .info-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        .message-section {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            margin: 25px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .metadata {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 13px;
+        }
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            color: #475569;
+            text-align: right;
+        }
+        .footer {
+            background: #f8fafb;
+            padding: 25px 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 8px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #0078B8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header, .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="header-icon">📧</div>
+            <h1>New Enquiry Received!</h1>
+            <p>Someone is interested in your products/services</p>
+            <div class="badge">⚡ Priority: High</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">👤 Full Name</div>
+                    <div class="info-value">9911308829</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📧 Email Address</div>
+                    <div class="info-value">
+                        <a href="mailto:r@r.in">r@r.in</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📱 Phone Number</div>
+                    <div class="info-value">
+                        <a href="tel:9911308829">9911308829</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">🎯 Product Interest</div>
+                    <div class="info-value">Contact Form Submission</div>
+                </div>
+            </div>
+            
+            
+            <div class="message-section">
+                <div class="message-label">💬 Customer Message</div>
+                <div class="message-text">sdf</div>
+            </div>
+            
+            
+            <div class="metadata">
+                <div class="meta-row">
+                    <span class="meta-label">🕒 Received On</span>
+                    <span class="meta-value">27 Feb 2026, 05:38 AM</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">🌐 IP Address</span>
+                    <span class="meta-value">106.219.157.170</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">💻 Browser</span>
+                    <span class="meta-value">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...</span>
+                </div>
+            </div>
+            
+            <center>
+                <a href="mailto:r@r.in" class="cta-button">Reply to Customer ➜</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">Danfrost Private Limited</div>
+            <p>This is an automated notification from your website contact form.</p>
+            <p style="margin-top: 8px;">B-114, Mohammadpur, New Delhi 110066, India</p>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Response: 354 Go ahead d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:20 UTC] [2026-02-27 05:38:20] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Danfrost Admin <rohtash@danfrost.in>
+Subject: 🔔 New Contact: 9911308829
+Reply-To: r@r.in
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+        }
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .info-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        .message-section {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            margin: 25px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .metadata {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 13px;
+        }
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            color: #475569;
+            text-align: right;
+        }
+        .footer {
+            background: #f8fafb;
+            padding: 25px 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 8px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #0078B8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header, .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="header-icon">📧</div>
+            <h1>New Enquiry Received!</h1>
+            <p>Someone is interested in your products/services</p>
+            <div class="badge">⚡ Priority: High</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">👤 Full Name</div>
+                    <div class="info-value">9911308829</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📧 Email Address</div>
+                    <div class="info-value">
+                        <a href="mailto:r@r.in">r@r.in</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📱 Phone Number</div>
+                    <div class="info-value">
+                        <a href="tel:9911308829">9911308829</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">🎯 Product Interest</div>
+                    <div class="info-value">Contact Form Submission</div>
+                </div>
+            </div>
+            
+            
+            <div class="message-section">
+                <div class="message-label">💬 Customer Message</div>
+                <div class="message-text">sdf</div>
+            </div>
+            
+            
+            <div class="metadata">
+                <div class="meta-row">
+                    <span class="meta-label">🕒 Received On</span>
+                    <span class="meta-value">27 Feb 2026, 05:38 AM</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">🌐 IP Address</span>
+                    <span class="meta-value">106.219.157.170</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">💻 Browser</span>
+                    <span class="meta-value">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...</span>
+                </div>
+            </div>
+            
+            <center>
+                <a href="mailto:r@r.in" class="cta-button">Reply to Customer ➜</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">Danfrost Private Limited</div>
+            <p>This is an automated notification from your website contact form.</p>
+            <p style="margin-top: 8px;">B-114, Mohammadpur, New Delhi 110066, India</p>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 250 2.0.0 OK  1772170727 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Command: QUIT
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 221 2.0.0 closing connection 41be03b00d2f7-c70fa3756dbsm3478954a12.0 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] ✓ Email sent successfully via SMTP to rohtash@danfrost.in
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] Sending customer email to r@r.in...
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 250 2.0.0 OK  1772170728 d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Command: QUIT
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] ✓ SMTP connection established
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 221 2.0.0 closing connection d9443c01a7336-2adfb6f3436sm69599955ad.88 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] ✓ Email sent successfully via SMTP to rohtash@danfrost.in
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] Sending customer email to r@r.in...
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] ✓ SMTP connection established
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 220 smtp.gmail.com ESMTP d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Response: 220 smtp.gmail.com ESMTP d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:21 UTC] [2026-02-27 05:38:21] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: AUTH LOGIN
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Feb-2026 05:38:22 UTC] [2026-02-27 05:38:22] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 235 2.7.0 Accepted
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] ✓ SMTP authentication successful
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 250 2.1.0 OK d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: RCPT TO:<r@r.in>
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 250 2.1.0 OK d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: RCPT TO:<r@r.in>
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 250 2.1.5 OK d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: DATA
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 250 2.1.5 OK d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: DATA
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 354 Go ahead d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: 9911308829 <r@r.in>
+Subject: Thank You for Contacting Danfrost!
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .content {
+            padding: 45px 35px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .main-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+            margin: 30px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e8ed;
+        }
+        .info-card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .info-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .info-card-value {
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .info-card-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #bae6fd;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .contact-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 120, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        .highlight-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .highlight-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .highlight-text {
+            color: #78350f;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .footer {
+            background: linear-gradient(to bottom, #f8fafb, #f1f5f9);
+            padding: 35px;
+            text-align: center;
+            border-top: 3px solid #e1e8ed;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 15px;
+        }
+        .footer-tagline {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .footer-address {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #0078B8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 36px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header, .content { padding: 30px 20px; }
+            .info-cards,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="check-icon">✅</div>
+            <h1>Thank You for Contacting Us!</h1>
+            <p>Your enquiry has been successfully received</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Hello 9911308829! 👋</div>
+            
+            <div class="main-text">
+                Thank you for reaching out to <strong>Danfrost Private Limited</strong>. We appreciate your interest in our products and services.
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">⚡</div>
+                <div class="highlight-text">
+                    Our team will review your enquiry and get back to you within <strong>24 hours</strong>.
+                </div>
+            </div>
+            
+            
+            <div class="message-box">
+                <div class="message-label">📋 Your Message</div>
+                <div class="message-text">sdf</div>
+            </div>
+            
+            
+            <div class="contact-section">
+                <div class="contact-title">Contact Information</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">B-114, Mohammadpur<br>New Delhi 110066</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:9811308829">9811308829</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:Rohtash@danfrost.in">Rohtash@danfrost.in</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Working Hours</div>
+                            <div class="contact-value">Mon-Sat<br>9:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">💧</div>
+                    <div class="info-card-label">Water Solutions</div>
+                    <div class="info-card-value">RO & Water Systems</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🍽️</div>
+                    <div class="info-card-label">Kitchen Equipment</div>
+                    <div class="info-card-value">Commercial Grade</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🔧</div>
+                    <div class="info-card-label">Spare Parts</div>
+                    <div class="info-card-value">Genuine & Quality</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">⚙️</div>
+                    <div class="info-card-label">Service</div>
+                    <div class="info-card-value">Expert Support</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="mailto:Rohtash@danfrost.in" class="cta-button">Reply to This Email ➜</a>
+            </div>
+            
+            <div class="main-text" style="margin-top: 30px;">
+                If you have any urgent queries, feel free to call us directly at <strong><a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a></strong>.
+            </div>
+            
+            <div class="main-text" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e1e8ed;">
+                <strong>Best regards,</strong><br>
+                The Danfrost Team
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">DANFROST</div>
+            <div class="footer-tagline">Your Trusted Partner in Water & Kitchen Solutions</div>
+            
+            <div class="footer-address">
+                <strong>Danfrost Private Limited</strong><br>
+                B-114, Mohammadpur, New Delhi 110066, India<br>
+                Phone: <a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a><br>
+                Email: <a href="mailto:Rohtash@danfrost.in" style="color: #0078B8; text-decoration: none;">Rohtash@danfrost.in</a>
+            </div>
+            
+            <div class="footer-note">
+                © 2026 Danfrost Private Limited. All Rights Reserved.<br>
+                You received this email because you submitted an enquiry on our website.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Response: 354 Go ahead d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:23 UTC] [2026-02-27 05:38:23] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: 9911308829 <r@r.in>
+Subject: Thank You for Contacting Danfrost!
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .content {
+            padding: 45px 35px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .main-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+            margin: 30px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e8ed;
+        }
+        .info-card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .info-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .info-card-value {
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .info-card-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #bae6fd;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .contact-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 120, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        .highlight-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .highlight-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .highlight-text {
+            color: #78350f;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .footer {
+            background: linear-gradient(to bottom, #f8fafb, #f1f5f9);
+            padding: 35px;
+            text-align: center;
+            border-top: 3px solid #e1e8ed;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 15px;
+        }
+        .footer-tagline {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .footer-address {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #0078B8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 36px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header, .content { padding: 30px 20px; }
+            .info-cards,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="check-icon">✅</div>
+            <h1>Thank You for Contacting Us!</h1>
+            <p>Your enquiry has been successfully received</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Hello 9911308829! 👋</div>
+            
+            <div class="main-text">
+                Thank you for reaching out to <strong>Danfrost Private Limited</strong>. We appreciate your interest in our products and services.
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">⚡</div>
+                <div class="highlight-text">
+                    Our team will review your enquiry and get back to you within <strong>24 hours</strong>.
+                </div>
+            </div>
+            
+            
+            <div class="message-box">
+                <div class="message-label">📋 Your Message</div>
+                <div class="message-text">sdf</div>
+            </div>
+            
+            
+            <div class="contact-section">
+                <div class="contact-title">Contact Information</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">B-114, Mohammadpur<br>New Delhi 110066</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:9811308829">9811308829</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:Rohtash@danfrost.in">Rohtash@danfrost.in</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Working Hours</div>
+                            <div class="contact-value">Mon-Sat<br>9:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">💧</div>
+                    <div class="info-card-label">Water Solutions</div>
+                    <div class="info-card-value">RO & Water Systems</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🍽️</div>
+                    <div class="info-card-label">Kitchen Equipment</div>
+                    <div class="info-card-value">Commercial Grade</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🔧</div>
+                    <div class="info-card-label">Spare Parts</div>
+                    <div class="info-card-value">Genuine & Quality</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">⚙️</div>
+                    <div class="info-card-label">Service</div>
+                    <div class="info-card-value">Expert Support</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="mailto:Rohtash@danfrost.in" class="cta-button">Reply to This Email ➜</a>
+            </div>
+            
+            <div class="main-text" style="margin-top: 30px;">
+                If you have any urgent queries, feel free to call us directly at <strong><a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a></strong>.
+            </div>
+            
+            <div class="main-text" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e1e8ed;">
+                <strong>Best regards,</strong><br>
+                The Danfrost Team
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">DANFROST</div>
+            <div class="footer-tagline">Your Trusted Partner in Water & Kitchen Solutions</div>
+            
+            <div class="footer-address">
+                <strong>Danfrost Private Limited</strong><br>
+                B-114, Mohammadpur, New Delhi 110066, India<br>
+                Phone: <a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a><br>
+                Email: <a href="mailto:Rohtash@danfrost.in" style="color: #0078B8; text-decoration: none;">Rohtash@danfrost.in</a>
+            </div>
+            
+            <div class="footer-note">
+                © 2026 Danfrost Private Limited. All Rights Reserved.<br>
+                You received this email because you submitted an enquiry on our website.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] SMTP Response: 250 2.0.0 OK  1772170731 d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] SMTP Command: QUIT
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] SMTP Response: 250 2.0.0 OK  1772170731 d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] SMTP Command: QUIT
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] SMTP Response: 221 2.0.0 closing connection d9443c01a7336-2adfb6a0409sm64747355ad.44 - gsmtp
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] ✓ Email sent successfully via SMTP to r@r.in
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] ✓✓✓ SUCCESS - Emails sent!
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] Admin email: SENT
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] Customer email: SENT
+
+[27-Feb-2026 05:38:24 UTC] [2026-02-27 05:38:24] === END SUBMISSION ===
+
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] SMTP Response: 221 2.0.0 closing connection d2e1a72fcca58-82739d4d93dsm3887286b3a.3 - gsmtp
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] ✓ Email sent successfully via SMTP to r@r.in
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] ✓✓✓ SUCCESS - Emails sent!
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] Admin email: SENT
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] Customer email: SENT
+
+[27-Feb-2026 05:38:25 UTC] [2026-02-27 05:38:25] === END SUBMISSION ===
+
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] === NEW FORM SUBMISSION ===
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Request Method: POST
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Request URI: /send-email.php
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Raw Input: {"name":"Heemanshi Saini","email":"heemshi17@gmail.com","phone":"6262039090","message":"hello,i need a drinking water fountain"}
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Parsed Data: {"name":"Heemanshi Saini","email":"heemshi17@gmail.com","phone":"6262039090","message":"hello,i need a drinking water fountain"}
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Name: Heemanshi Saini | Email: heemshi17@gmail.com | Phone: 6262039090
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Message: hello,i need a drinking water fountain
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] ✓ Validation passed
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Sending admin email to rohtash@danfrost.in...
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] Attempting SMTP connection to smtp.gmail.com:465
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] ✓ SMTP connection established
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Response: 220 smtp.gmail.com ESMTP d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Command: AUTH LOGIN
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Response: 334 VXNlcm5hbWU6
+
+[01-Mar-2026 12:09:38 UTC] [2026-03-01 12:09:38] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Response: 334 UGFzc3dvcmQ6
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Response: 235 2.7.0 Accepted
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] ✓ SMTP authentication successful
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Response: 250 2.1.0 OK d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Command: RCPT TO:<rohtash@danfrost.in>
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Response: 250 2.1.5 OK d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:39 UTC] [2026-03-01 12:09:39] SMTP Command: DATA
+
+[01-Mar-2026 12:09:40 UTC] [2026-03-01 12:09:40] SMTP Response: 354 Go ahead d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:40 UTC] [2026-03-01 12:09:40] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Danfrost Admin <rohtash@danfrost.in>
+Subject: 🔔 New Contact: Heemanshi Saini
+Reply-To: heemshi17@gmail.com
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+        }
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .info-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        .message-section {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            margin: 25px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .metadata {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 13px;
+        }
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            color: #475569;
+            text-align: right;
+        }
+        .footer {
+            background: #f8fafb;
+            padding: 25px 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 8px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #0078B8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header, .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="header-icon">📧</div>
+            <h1>New Enquiry Received!</h1>
+            <p>Someone is interested in your products/services</p>
+            <div class="badge">⚡ Priority: High</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">👤 Full Name</div>
+                    <div class="info-value">Heemanshi Saini</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📧 Email Address</div>
+                    <div class="info-value">
+                        <a href="mailto:heemshi17@gmail.com">heemshi17@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📱 Phone Number</div>
+                    <div class="info-value">
+                        <a href="tel:6262039090">6262039090</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">🎯 Product Interest</div>
+                    <div class="info-value">Contact Form Submission</div>
+                </div>
+            </div>
+            
+            
+            <div class="message-section">
+                <div class="message-label">💬 Customer Message</div>
+                <div class="message-text">hello,i need a drinking water fountain</div>
+            </div>
+            
+            
+            <div class="metadata">
+                <div class="meta-row">
+                    <span class="meta-label">🕒 Received On</span>
+                    <span class="meta-value">01 Mar 2026, 12:09 PM</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">🌐 IP Address</span>
+                    <span class="meta-value">106.219.157.170</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">💻 Browser</span>
+                    <span class="meta-value">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...</span>
+                </div>
+            </div>
+            
+            <center>
+                <a href="mailto:heemshi17@gmail.com" class="cta-button">Reply to Customer ➜</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">Danfrost Private Limited</div>
+            <p>This is an automated notification from your website contact form.</p>
+            <p style="margin-top: 8px;">B-114, Mohammadpur, New Delhi 110066, India</p>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] SMTP Response: 250 2.0.0 OK  1772367008 d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] SMTP Command: QUIT
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] SMTP Response: 221 2.0.0 closing connection d2e1a72fcca58-82739db1d6dsm9313213b3a.26 - gsmtp
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] ✓ Email sent successfully via SMTP to rohtash@danfrost.in
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] Sending customer email to heemshi17@gmail.com...
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] Attempting SMTP connection to smtp.gmail.com:465
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] ✓ SMTP connection established
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] SMTP Response: 220 smtp.gmail.com ESMTP d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:41 UTC] [2026-03-01 12:09:41] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Command: AUTH LOGIN
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Response: 334 VXNlcm5hbWU6
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Response: 334 UGFzc3dvcmQ6
+
+[01-Mar-2026 12:09:42 UTC] [2026-03-01 12:09:42] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Response: 235 2.7.0 Accepted
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] ✓ SMTP authentication successful
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Response: 250 2.1.0 OK d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Command: RCPT TO:<heemshi17@gmail.com>
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Response: 250 2.1.5 OK d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Command: DATA
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Response: 354 Go ahead d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:43 UTC] [2026-03-01 12:09:43] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Heemanshi Saini <heemshi17@gmail.com>
+Subject: Thank You for Contacting Danfrost!
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .content {
+            padding: 45px 35px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .main-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+            margin: 30px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e8ed;
+        }
+        .info-card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .info-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .info-card-value {
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .info-card-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #bae6fd;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .contact-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 120, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        .highlight-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .highlight-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .highlight-text {
+            color: #78350f;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .footer {
+            background: linear-gradient(to bottom, #f8fafb, #f1f5f9);
+            padding: 35px;
+            text-align: center;
+            border-top: 3px solid #e1e8ed;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 15px;
+        }
+        .footer-tagline {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .footer-address {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #0078B8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 36px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header, .content { padding: 30px 20px; }
+            .info-cards,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="check-icon">✅</div>
+            <h1>Thank You for Contacting Us!</h1>
+            <p>Your enquiry has been successfully received</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Hello Heemanshi Saini! 👋</div>
+            
+            <div class="main-text">
+                Thank you for reaching out to <strong>Danfrost Private Limited</strong>. We appreciate your interest in our products and services.
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">⚡</div>
+                <div class="highlight-text">
+                    Our team will review your enquiry and get back to you within <strong>24 hours</strong>.
+                </div>
+            </div>
+            
+            
+            <div class="message-box">
+                <div class="message-label">📋 Your Message</div>
+                <div class="message-text">hello,i need a drinking water fountain</div>
+            </div>
+            
+            
+            <div class="contact-section">
+                <div class="contact-title">Contact Information</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">B-114, Mohammadpur<br>New Delhi 110066</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:9811308829">9811308829</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:Rohtash@danfrost.in">Rohtash@danfrost.in</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Working Hours</div>
+                            <div class="contact-value">Mon-Sat<br>9:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">💧</div>
+                    <div class="info-card-label">Water Solutions</div>
+                    <div class="info-card-value">RO & Water Systems</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🍽️</div>
+                    <div class="info-card-label">Kitchen Equipment</div>
+                    <div class="info-card-value">Commercial Grade</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🔧</div>
+                    <div class="info-card-label">Spare Parts</div>
+                    <div class="info-card-value">Genuine & Quality</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">⚙️</div>
+                    <div class="info-card-label">Service</div>
+                    <div class="info-card-value">Expert Support</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="mailto:Rohtash@danfrost.in" class="cta-button">Reply to This Email ➜</a>
+            </div>
+            
+            <div class="main-text" style="margin-top: 30px;">
+                If you have any urgent queries, feel free to call us directly at <strong><a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a></strong>.
+            </div>
+            
+            <div class="main-text" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e1e8ed;">
+                <strong>Best regards,</strong><br>
+                The Danfrost Team
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">DANFROST</div>
+            <div class="footer-tagline">Your Trusted Partner in Water & Kitchen Solutions</div>
+            
+            <div class="footer-address">
+                <strong>Danfrost Private Limited</strong><br>
+                B-114, Mohammadpur, New Delhi 110066, India<br>
+                Phone: <a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a><br>
+                Email: <a href="mailto:Rohtash@danfrost.in" style="color: #0078B8; text-decoration: none;">Rohtash@danfrost.in</a>
+            </div>
+            
+            <div class="footer-note">
+                © 2026 Danfrost Private Limited. All Rights Reserved.<br>
+                You received this email because you submitted an enquiry on our website.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] SMTP Response: 250 2.0.0 OK  1772367011 d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] SMTP Command: QUIT
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] SMTP Response: 221 2.0.0 closing connection d9443c01a7336-2adfb6b5813sm111315425ad.63 - gsmtp
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] ✓ Email sent successfully via SMTP to heemshi17@gmail.com
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] ✓✓✓ SUCCESS - Emails sent!
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] Admin email: SENT
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] Customer email: SENT
+
+[01-Mar-2026 12:09:44 UTC] [2026-03-01 12:09:44] === END SUBMISSION ===
+
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:01] === NEW FORM SUBMISSION ===
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:01] Request Method: POST
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Request URI: /send-email.php
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Raw Input: {"name":"Rahul Gupta","email":"kect_rahul@yahoo.com","phone":"9779125434","message":"We need to install a RO system having capacity of 3000 ltrs per hour. Please share your rates, terms & conditions.\
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Parsed Data: {"name":"Rahul Gupta","email":"kect_rahul@yahoo.com","phone":"9779125434","message":"We need to install a RO system having capacity of 3000 ltrs per hour. Please share your rates, terms & conditions.\nRegards!"}
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Name: Rahul Gupta | Email: kect_rahul@yahoo.com | Phone: 9779125434
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Message: We need to install a RO system having capacity of 3000 ltrs per hour. Please share your rates, terms
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] ✓ Validation passed
+
+[27-Apr-2026 07:05:01 UTC] [2026-04-27 07:05:02] Sending admin email to rohtash@danfrost.in...
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] ✓ SMTP connection established
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Response: 220 smtp.gmail.com ESMTP 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Command: AUTH LOGIN
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Apr-2026 07:05:02 UTC] [2026-04-27 07:05:02] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Response: 235 2.7.0 Accepted
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] ✓ SMTP authentication successful
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Response: 250 2.1.0 OK 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Command: RCPT TO:<rohtash@danfrost.in>
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Response: 250 2.1.5 OK 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:03 UTC] [2026-04-27 07:05:03] SMTP Command: DATA
+
+[27-Apr-2026 07:05:04 UTC] [2026-04-27 07:05:04] SMTP Response: 354 Go ahead 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:04 UTC] [2026-04-27 07:05:04] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Danfrost Admin <rohtash@danfrost.in>
+Subject: 🔔 New Contact: Rahul Gupta
+Reply-To: kect_rahul@yahoo.com
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+        }
+        .info-card.full {
+            grid-column: 1 / -1;
+        }
+        .info-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .info-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+        .message-section {
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            margin: 25px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .metadata {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 13px;
+        }
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            color: #475569;
+            text-align: right;
+        }
+        .footer {
+            background: #f8fafb;
+            padding: 25px 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 8px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #0078B8;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header, .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="header-icon">📧</div>
+            <h1>New Enquiry Received!</h1>
+            <p>Someone is interested in your products/services</p>
+            <div class="badge">⚡ Priority: High</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">👤 Full Name</div>
+                    <div class="info-value">Rahul Gupta</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📧 Email Address</div>
+                    <div class="info-value">
+                        <a href="mailto:kect_rahul@yahoo.com">kect_rahul@yahoo.com</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">📱 Phone Number</div>
+                    <div class="info-value">
+                        <a href="tel:9779125434">9779125434</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">🎯 Product Interest</div>
+                    <div class="info-value">Contact Form Submission</div>
+                </div>
+            </div>
+            
+            
+            <div class="message-section">
+                <div class="message-label">💬 Customer Message</div>
+                <div class="message-text">We need to install a RO system having capacity of 3000 ltrs per hour. Please share your rates, terms &amp; conditions.<br />
+Regards!</div>
+            </div>
+            
+            
+            <div class="metadata">
+                <div class="meta-row">
+                    <span class="meta-label">🕒 Received On</span>
+                    <span class="meta-value">27 Apr 2026, 07:05 AM</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">🌐 IP Address</span>
+                    <span class="meta-value">223.178.209.185</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">💻 Browser</span>
+                    <span class="meta-value">Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537...</span>
+                </div>
+            </div>
+            
+            <center>
+                <a href="mailto:kect_rahul@yahoo.com" class="cta-button">Reply to Customer ➜</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">Danfrost Private Limited</div>
+            <p>This is an automated notification from your website contact form.</p>
+            <p style="margin-top: 8px;">B-114, Mohammadpur, New Delhi 110066, India</p>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Response: 250 2.0.0 OK  1777273504 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Command: QUIT
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Response: 221 2.0.0 closing connection 98e67ed59e1d1-36140fc575bsm30916502a91.4 - gsmtp
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] ✓ Email sent successfully via SMTP to rohtash@danfrost.in
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] Sending customer email to kect_rahul@yahoo.com...
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] Attempting SMTP connection to smtp.gmail.com:465
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] ✓ SMTP connection established
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Response: 220 smtp.gmail.com ESMTP 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Command: EHLO in-mum-web1836.main-hosting.eu
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Response: 250-smtp.gmail.com at your service, [2a02:4780:11:1936:0:21c5:f6bb:1]
+250-SIZE 35882577
+250-8BITMIME
+250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+250-ENHANCEDSTATUSCODES
+250-PIPELINING
+250-CHUNKING
+250 SMTPUTF8
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Command: AUTH LOGIN
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Response: 334 VXNlcm5hbWU6
+
+[27-Apr-2026 07:05:05 UTC] [2026-04-27 07:05:05] SMTP Command: cm9odGFzaEBkYW5mcm9zdC5pbg==
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Response: 334 UGFzc3dvcmQ6
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Command: ZXRsdyBiZXB2IGhhbGQgeHNpeg==
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Response: 235 2.7.0 Accepted
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] ✓ SMTP authentication successful
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Command: MAIL FROM:<rohtash@danfrost.in>
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Response: 250 2.1.0 OK 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Command: RCPT TO:<kect_rahul@yahoo.com>
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Response: 250 2.1.5 OK 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:06 UTC] [2026-04-27 07:05:06] SMTP Command: DATA
+
+[27-Apr-2026 07:05:07 UTC] [2026-04-27 07:05:07] SMTP Response: 354 Go ahead 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:07 UTC] [2026-04-27 07:05:07] SMTP Command: From: Danfrost <rohtash@danfrost.in>
+To: Rahul Gupta <kect_rahul@yahoo.com>
+Subject: Thank You for Contacting Danfrost!
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-container { 
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .content {
+            padding: 45px 35px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .main-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0078B8;
+            margin: 30px 0;
+        }
+        .message-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .message-text {
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: #f8fafb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e8ed;
+        }
+        .info-card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .info-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .info-card-value {
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        .info-card-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #bae6fd;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .contact-value a {
+            color: #0078B8;
+            text-decoration: none;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078B8 0%, #004d7a 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 120, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        .highlight-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .highlight-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .highlight-text {
+            color: #78350f;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .footer {
+            background: linear-gradient(to bottom, #f8fafb, #f1f5f9);
+            padding: 35px;
+            text-align: center;
+            border-top: 3px solid #e1e8ed;
+        }
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0078B8;
+            margin-bottom: 15px;
+        }
+        .footer-tagline {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .footer-address {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #0078B8;
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 36px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header, .content { padding: 30px 20px; }
+            .info-cards,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="check-icon">✅</div>
+            <h1>Thank You for Contacting Us!</h1>
+            <p>Your enquiry has been successfully received</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Hello Rahul Gupta! 👋</div>
+            
+            <div class="main-text">
+                Thank you for reaching out to <strong>Danfrost Private Limited</strong>. We appreciate your interest in our products and services.
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">⚡</div>
+                <div class="highlight-text">
+                    Our team will review your enquiry and get back to you within <strong>24 hours</strong>.
+                </div>
+            </div>
+            
+            
+            <div class="message-box">
+                <div class="message-label">📋 Your Message</div>
+                <div class="message-text">We need to install a RO system having capacity of 3000 ltrs per hour. Please share your rates, terms &amp; conditions.<br />
+Regards!</div>
+            </div>
+            
+            
+            <div class="contact-section">
+                <div class="contact-title">Contact Information</div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">B-114, Mohammadpur<br>New Delhi 110066</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:9811308829">9811308829</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:Rohtash@danfrost.in">Rohtash@danfrost.in</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <div class="contact-label">Working Hours</div>
+                            <div class="contact-value">Mon-Sat<br>9:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon">💧</div>
+                    <div class="info-card-label">Water Solutions</div>
+                    <div class="info-card-value">RO & Water Systems</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🍽️</div>
+                    <div class="info-card-label">Kitchen Equipment</div>
+                    <div class="info-card-value">Commercial Grade</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🔧</div>
+                    <div class="info-card-label">Spare Parts</div>
+                    <div class="info-card-value">Genuine & Quality</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">⚙️</div>
+                    <div class="info-card-label">Service</div>
+                    <div class="info-card-value">Expert Support</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="mailto:Rohtash@danfrost.in" class="cta-button">Reply to This Email ➜</a>
+            </div>
+            
+            <div class="main-text" style="margin-top: 30px;">
+                If you have any urgent queries, feel free to call us directly at <strong><a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a></strong>.
+            </div>
+            
+            <div class="main-text" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e1e8ed;">
+                <strong>Best regards,</strong><br>
+                The Danfrost Team
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">DANFROST</div>
+            <div class="footer-tagline">Your Trusted Partner in Water & Kitchen Solutions</div>
+            
+            <div class="footer-address">
+                <strong>Danfrost Private Limited</strong><br>
+                B-114, Mohammadpur, New Delhi 110066, India<br>
+                Phone: <a href="tel:9811308829" style="color: #0078B8; text-decoration: none;">9811308829</a><br>
+                Email: <a href="mailto:Rohtash@danfrost.in" style="color: #0078B8; text-decoration: none;">Rohtash@danfrost.in</a>
+            </div>
+            
+            <div class="footer-note">
+                © 2026 Danfrost Private Limited. All Rights Reserved.<br>
+                You received this email because you submitted an enquiry on our website.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+.
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] SMTP Response: 250 2.0.0 OK  1777273508 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] SMTP Command: QUIT
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] SMTP Response: 221 2.0.0 closing connection 98e67ed59e1d1-361417748aesm30035804a91.0 - gsmtp
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] ✓ Email sent successfully via SMTP to kect_rahul@yahoo.com
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] ✓✓✓ SUCCESS - Emails sent!
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] Admin email: SENT
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] Customer email: SENT
+
+[27-Apr-2026 07:05:08 UTC] [2026-04-27 07:05:08] === END SUBMISSION ===
+
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] === NEW FORM SUBMISSION ===
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Request Method: GET
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Request URI: /send-email.php
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Raw Input: 
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] JSON decode failed or empty, trying POST data
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] POST data also empty, checking GET
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Parsed Data: []
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Name:  | Email:  | Phone: 
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] Message: 
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] ERROR: Invalid name
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] ERROR: Invalid email
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] ERROR: Invalid phone
+
+[02-Sep-2026 21:57:01 UTC] [2026-09-02 21:57:01] VALIDATION FAILED: Please enter a valid name, Please enter a valid email address, Please enter a valid mobile number (at least 10 digits)
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] === NEW FORM SUBMISSION ===
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Request Method: GET
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Request URI: /send-email.php
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Raw Input: 
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] JSON decode failed or empty, trying POST data
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] POST data also empty, checking GET
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Parsed Data: []
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Name:  | Email:  | Phone: 
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] Message: 
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] ERROR: Invalid name
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] ERROR: Invalid email
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] ERROR: Invalid phone
+
+[05-Sep-2026 23:49:46 UTC] [2026-09-05 23:49:46] VALIDATION FAILED: Please enter a valid name, Please enter a valid email address, Please enter a valid mobile number (at least 10 digits)
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] === NEW FORM SUBMISSION ===
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Request Method: GET
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Request URI: /send-email.php
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Raw Input: 
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] JSON decode failed or empty, trying POST data
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] POST data also empty, checking GET
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Parsed Data: []
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Name:  | Email:  | Phone: 
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] Message: 
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] ERROR: Invalid name
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] ERROR: Invalid email
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] ERROR: Invalid phone
+
+[08-Sep-2026 08:29:07 UTC] [2026-09-08 08:29:07] VALIDATION FAILED: Please enter a valid name, Please enter a valid email address, Please enter a valid mobile number (at least 10 digits)
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] === NEW FORM SUBMISSION ===
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Request Method: GET
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Request URI: /send-email.php
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Raw Input: 
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] JSON decode failed or empty, trying POST data
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] POST data also empty, checking GET
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Parsed Data: []
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Name:  | Email:  | Phone: 
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] Message: 
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] ERROR: Invalid name
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] ERROR: Invalid email
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] ERROR: Invalid phone
+
+[10-Sep-2026 12:32:25 UTC] [2026-09-10 12:32:25] VALIDATION FAILED: Please enter a valid name, Please enter a valid email address, Please enter a valid mobile number (at least 10 digits)
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] === NEW FORM SUBMISSION ===
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Request Method: GET
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Request URI: /send-email.php
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Email Config - Host: smtp.gmail.com, Port: 465, User: rohtash@danfrost.in
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Raw Input: 
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] JSON decode failed or empty, trying POST data
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] POST data also empty, checking GET
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Parsed Data: []
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Name:  | Email:  | Phone: 
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] Message: 
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] ERROR: Invalid name
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] ERROR: Invalid email
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] ERROR: Invalid phone
+
+[12-Sep-2026 15:06:19 UTC] [2026-09-12 15:06:19] VALIDATION FAILED: Please enter a valid name, Please enter a valid email address, Please enter a valid mobile number (at least 10 digits)
+
