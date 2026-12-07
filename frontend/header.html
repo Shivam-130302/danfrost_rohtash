@@ -328,7 +328,7 @@
                         sendOtpBtn.disabled    = false;
                         sendOtpBtn.textContent = 'Send OTP';
                         resendOtpBtn.disabled  = false;
-                        setStatus('Failed to send OTP. Please retry.', '#e53e3e');
+                        setStatus('OTP unavailable. You can still send your enquiry without phone verification.', '#e53e3e');
                     });
             }
 
@@ -383,12 +383,16 @@
         const toggle   = document.querySelector('.menu-toggle');
         const nav      = document.querySelector('.site-navigation');
         const menuList = document.querySelector('.menu');
+        if (!toggle || !nav || !menuList || toggle.dataset.cmsMenuReady === 'true') return;
+        toggle.dataset.cmsMenuReady = 'true';
+        toggle.setAttribute('aria-expanded', 'false');
 
         // ── Toggle Main Menu (hamburger) ──
         toggle.addEventListener('click', () => {
             const isOpen = menuList.classList.toggle('show');
             toggle.classList.toggle('is-open', isOpen);
             nav.classList.toggle('active', isOpen);
+            toggle.setAttribute('aria-expanded', String(isOpen));
         });
 
         // ── Mobile Dropdown Clicks (accordion) ──
@@ -412,6 +416,7 @@
             menuList.classList.remove('show');
             nav.classList.remove('active');
             toggle.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
         }
 
         // ── Close mobile nav only when a leaf page link is clicked ──

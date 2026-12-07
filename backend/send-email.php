@@ -32,10 +32,6 @@ function logToTerminal($message) {
     // DO NOT ECHO - corrupts JSON response
 }
 
-logToTerminal("=== NEW FORM SUBMISSION ===");
-logToTerminal("Request Method: " . $_SERVER['REQUEST_METHOD']);
-logToTerminal("Request URI: " . $_SERVER['REQUEST_URI']);
-
 // Handle CORS preflight
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -44,41 +40,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // Email configuration
-$SMTP_HOST = 'smtp.gmail.com';
-$SMTP_PORT = 465;
-$SMTP_USER = 'rohtash@danfrost.in';
-$SMTP_PASS = 'etlw bepv hald xsiz';
-$SMTP_SECURE = 'ssl';
-$ADMIN_EMAIL = 'rohtash@danfrost.in';
+$SMTP_HOST = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
+$SMTP_PORT = (int) (getenv('SMTP_PORT') ?: 465);
+$SMTP_USER = getenv('SMTP_USER') ?: '';
+$SMTP_PASS = getenv('SMTP_PASS') ?: '';
+$SMTP_SECURE = getenv('SMTP_SECURE') ?: 'ssl';
+$ADMIN_EMAIL = getenv('ADMIN_EMAIL') ?: '';
+$notificationSetting = getenv('ENQUIRY_NOTIFICATION_EMAIL');
+$notificationRecipients = preg_split('/[,;]+/', $notificationSetting !== false && trim($notificationSetting) !== ''
+    ? $notificationSetting
+    : $ADMIN_EMAIL);
+$notificationRecipients = array_values(array_unique(array_filter(array_map('trim', $notificationRecipients), function ($recipient) {
+    return filter_var($recipient, FILTER_VALIDATE_EMAIL) !== false;
+})));
 $FROM_NAME = 'Danfrost';
-
-logToTerminal("Email Config - Host: $SMTP_HOST, Port: $SMTP_PORT, User: $SMTP_USER");
 
 // Get form data
 $raw = file_get_contents('php://input');
-logToTerminal("Raw Input: " . substr($raw, 0, 200));
 
 $data = json_decode($raw, true);
 if (!$data || empty($data)) {
-    logToTerminal("JSON decode failed or empty, trying POST data");
     $data = $_POST;
     if (empty($data)) {
-        logToTerminal("POST data also empty, checking GET");
         $data = $_GET;
     }
 }
 
-logToTerminal("Parsed Data: " . json_encode($data));
-
 // Extract data with fallbacks
 $name = isset($data['name']) ? trim($data['name']) : '';
+$company = isset($data['company']) ? trim($data['company']) : '';
 $email = isset($data['email']) ? trim($data['email']) : '';
 $phone = isset($data['phone']) ? trim($data['phone']) : '';
 $message = isset($data['message']) ? trim($data['message']) : '';
-$subject = isset($data['subject']) ? trim($data['subject']) : 'Contact Form Submission';
+$product = isset($data['product']) ? trim($data['product']) : '';
+$productId = isset($data['productId']) ? trim((string) $data['productId']) : '';
+$subject = isset($data['subject']) ? trim($data['subject']) : ($product !== '' ? $product : 'Contact Form Submission');
+$source = isset($data['source']) ? trim($data['source']) : 'Website form';
+$pageUrl = isset($data['pageUrl']) ? trim($data['pageUrl']) : '';
+$page = isset($data['page']) ? trim($data['page']) : '';
+$referrer = isset($_SERVER['HTTP_REFERER']) ? (string) $_SERVER['HTTP_REFERER'] : '';
+if ($pageUrl === '' && filter_var($referrer, FILTER_VALIDATE_URL)) {
+    $pageUrl = $referrer;
+}
+if ($page === '') {
+    $page = $pageUrl !== '' ? (parse_url($pageUrl, PHP_URL_PATH) ?: '') : '';
+}
 
-logToTerminal("Name: $name | Email: $email | Phone: $phone");
-logToTerminal("Message: " . substr($message, 0, 100));
+foreach ([
+    'name' => $name, 'company' => $company, 'subject' => $subject, 'product' => $product,
+    'productId' => $productId, 'source' => $source, 'page' => $page, 'pageUrl' => $pageUrl,
+    'message' => $message,
+] as $field => $value) {
+    $limit = $field === 'message' ? 10000 : ($field === 'pageUrl' ? 2048 : 500);
+    if (strlen($value) > $limit) {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'errors' => [ucfirst($field) . ' is too long.']]);
+        exit;
+    }
+}
 
 // Server-side validation and normalization
 function normalize_phone_digits($phone) {
@@ -90,29 +109,24 @@ $errors = [];
 
 if (empty($name) || strlen($name) < 2) {
     $errors[] = 'Please enter a valid name';
-    logToTerminal('ERROR: Invalid name');
 }
 
 if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Please enter a valid email address';
-    logToTerminal('ERROR: Invalid email');
 }
 
 if (empty($normalized_phone) || strlen($normalized_phone) < 10) {
     $errors[] = 'Please enter a valid mobile number (at least 10 digits)';
-    logToTerminal('ERROR: Invalid phone');
 } else {
     $last10 = substr($normalized_phone, -10);
     if (!preg_match('/^[0-9]{10}$/', $last10)) {
         $errors[] = 'Please enter a valid 10 digit mobile number';
-        logToTerminal('ERROR: Invalid phone (last10 check)');
     }
 }
 
 // No message length validation required by request — accept any message
 
 if (!empty($errors)) {
-    logToTerminal('VALIDATION FAILED: ' . implode(', ', $errors));
     ob_end_clean();
     http_response_code(400);
     echo json_encode([ 'success' => false, 'errors' => $errors ]);
@@ -121,10 +135,35 @@ if (!empty($errors)) {
 
 // Normalize phone to last 10 digits for storage/sending
 $phone = substr($normalized_phone, -10);
-logToTerminal("✓ Validation passed");
+
+require_once __DIR__ . '/cms-storage.php';
+try {
+    cms_record_enquiry([
+        'name' => $name,
+        'company' => $company,
+        'email' => $email,
+        'phone' => $phone,
+        'subject' => $subject,
+        'product' => $product,
+        'productId' => $productId,
+        'message' => $message,
+        'source' => $source,
+        'page' => $page,
+        'pageUrl' => $pageUrl,
+    ]);
+} catch (Throwable $error) {
+    error_log('[Danfrost CMS] Enquiry could not be stored: ' . $error->getMessage());
+    ob_end_clean();
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Your enquiry could not be saved. Please try again later.',
+    ]);
+    exit;
+}
 
 // Generate email HTML
-function generateAdminEmail($name, $email, $phone, $message, $subject) {
+function generateAdminEmail($name, $email, $phone, $message, $subject, $company = '', $product = '', $productId = '', $source = '', $pageUrl = '') {
     $time = date('d M Y, h:i A');
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
@@ -354,8 +393,11 @@ function generateAdminEmail($name, $email, $phone, $message, $subject) {
                 
                 <div class="info-card">
                     <div class="info-label">🎯 Product Interest</div>
-                    <div class="info-value">' . htmlspecialchars($subject) . '</div>
+                    <div class="info-value">' . htmlspecialchars($product !== '' ? $product : $subject) . '</div>
                 </div>
+                ' . ($productId !== '' ? '<div class="info-card"><div class="info-label">Product ID</div><div class="info-value">' . htmlspecialchars($productId) . '</div></div>' : '') . '
+                ' . ($company !== '' ? '<div class="info-card"><div class="info-label">Company</div><div class="info-value">' . htmlspecialchars($company) . '</div></div>' : '') . '
+                ' . ($source !== '' ? '<div class="info-card"><div class="info-label">Source</div><div class="info-value">' . htmlspecialchars($source) . '</div></div>' : '') . '
             </div>
             
             ' . ($message ? '
@@ -364,6 +406,7 @@ function generateAdminEmail($name, $email, $phone, $message, $subject) {
                 <div class="message-text">' . nl2br(htmlspecialchars($message)) . '</div>
             </div>
             ' : '') . '
+            ' . ($pageUrl ? '<p>Page: ' . htmlspecialchars($pageUrl) . '</p>' : '') . '
             
             <div class="metadata">
                 <div class="meta-row">
@@ -846,41 +889,42 @@ function sendViaSMTP($to, $toName, $subject, $body, $replyTo = null) {
             $response .= $line;
             if (preg_match('/^\d{3} /', $line)) break;
         }
-        logToTerminal("SMTP Response: " . trim($response));
+        logToTerminal('SMTP response received.');
         return $response;
     };
     
     $write = function($cmd) use ($socket) {
-        logToTerminal("SMTP Command: $cmd");
         fwrite($socket, $cmd . "\r\n");
     };
     
     try {
-        $read(); // Welcome message
+        $expect = function($response, $allowedCodes) {
+            $code = substr(trim($response), 0, 3);
+            if (!in_array($code, $allowedCodes, true)) {
+                throw new RuntimeException('SMTP server rejected a delivery command.');
+            }
+        };
+        $expect($read(), ['220']);
         $write("EHLO " . gethostname());
-        $read();
+        $expect($read(), ['250']);
         
         $write("AUTH LOGIN");
-        $read();
+        $expect($read(), ['334']);
         $write(base64_encode($SMTP_USER));
-        $read();
+        $expect($read(), ['334']);
         $write(base64_encode($SMTP_PASS));
         $auth = $read();
         
-        if (strpos($auth, '235') === false) {
-            logToTerminal("ERROR: SMTP authentication failed");
-            fclose($socket);
-            return false;
-        }
+        $expect($auth, ['235']);
         
         logToTerminal("✓ SMTP authentication successful");
         
         $write("MAIL FROM:<$SMTP_USER>");
-        $read();
+        $expect($read(), ['250']);
         $write("RCPT TO:<$to>");
-        $read();
+        $expect($read(), ['250', '251']);
         $write("DATA");
-        $read();
+        $expect($read(), ['354']);
         
         $headers = "From: $FROM_NAME <$SMTP_USER>\r\n";
         $headers .= "To: $toName <$to>\r\n";
@@ -893,16 +937,16 @@ function sendViaSMTP($to, $toName, $subject, $body, $replyTo = null) {
         $headers .= "\r\n";
         
         $write($headers . $body . "\r\n.");
-        $read();
+        $expect($read(), ['250']);
         $write("QUIT");
         $read();
         
         fclose($socket);
-        logToTerminal("✓ Email sent successfully via SMTP to $to");
+        logToTerminal('Email sent successfully via SMTP.');
         return true;
         
     } catch (Exception $e) {
-        logToTerminal("ERROR: Exception during SMTP - " . $e->getMessage());
+        logToTerminal('SMTP delivery failed.');
         if (is_resource($socket)) {
             fclose($socket);
         }
@@ -910,74 +954,47 @@ function sendViaSMTP($to, $toName, $subject, $body, $replyTo = null) {
     }
 }
 
-// Send emails
-$adminEmailBody = generateAdminEmail($name, $email, $phone, $message, $subject);
+// Send notifications only after the enquiry has been stored successfully.
+$adminEmailBody = generateAdminEmail($name, $email, $phone, $message, $subject, $company, $product, $productId, $source, $pageUrl);
 $customerEmailBody = generateCustomerEmail($name, $message);
+$safeName = preg_replace('/[\r\n]+/', ' ', $name);
+$adminSubject = 'New contact: ' . $safeName;
+$adminSent = false;
+$customerSent = false;
+$smtpConfigured = $SMTP_HOST !== '' && $SMTP_USER !== '' && $SMTP_PASS !== '';
 
-logToTerminal("Sending admin email to $ADMIN_EMAIL...");
-$adminSent = sendViaSMTP($ADMIN_EMAIL, 'Danfrost Admin', "🔔 New Contact: $name", $adminEmailBody, $email);
+if ($smtpConfigured) {
+    foreach ($notificationRecipients as $recipient) {
+        $adminSent = sendViaSMTP($recipient, 'Danfrost Admin', $adminSubject, $adminEmailBody, $email) || $adminSent;
+    }
+    $customerSent = sendViaSMTP($email, $safeName, 'Thank You for Contacting Danfrost!', $customerEmailBody);
+}
 
-logToTerminal("Sending customer email to $email...");
-$customerSent = sendViaSMTP($email, $name, 'Thank You for Contacting Danfrost!', $customerEmailBody);
-
-// Response
-if ($adminSent || $customerSent) {
-    logToTerminal("✓✓✓ SUCCESS - Emails sent!");
-    logToTerminal("Admin email: " . ($adminSent ? 'SENT' : 'FAILED'));
-    logToTerminal("Customer email: " . ($customerSent ? 'SENT' : 'FAILED'));
-    logToTerminal("=== END SUBMISSION ===\n");
-    
-    // Clear any buffered output
-    ob_end_clean();
-    
-    echo json_encode([
-        'success' => true,
-        'message' => 'Thank you! Your message has been sent successfully. We will get back to you soon.',
-        'admin_sent' => $adminSent,
-        'customer_sent' => $customerSent
-    ]);
-} else {
-    logToTerminal("SMTP failed, trying PHP mail() fallback...");
-    
-    // Fallback to PHP mail()
+if (!$adminSent || !$customerSent) {
     $adminHeaders = "From: $FROM_NAME <$SMTP_USER>\r\n";
     $adminHeaders .= "Reply-To: $email\r\n";
     $adminHeaders .= "MIME-Version: 1.0\r\n";
     $adminHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
-    
     $customerHeaders = "From: $FROM_NAME <$SMTP_USER>\r\n";
     $customerHeaders .= "MIME-Version: 1.0\r\n";
     $customerHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
-    
-    @$adminMailSent = mail($ADMIN_EMAIL, "New Contact: $name", $adminEmailBody, $adminHeaders);
-    @$customerMailSent = mail($email, 'Thank You for Contacting Danfrost!', $customerEmailBody, $customerHeaders);
-    
-    if ($adminMailSent || $customerMailSent) {
-        logToTerminal("✓ Emails sent via PHP mail()");
-        logToTerminal("=== END SUBMISSION ===\n");
-        
-        // Clear any buffered output
-        ob_end_clean();
-        
-        echo json_encode([
-            'success' => true,
-            'message' => 'Thank you! Your message has been sent successfully.',
-            'method' => 'php_mail'
-        ]);
-    } else {
-        logToTerminal("✗✗✗ FAILED - All email methods failed");
-        logToTerminal("=== END SUBMISSION ===\n");
-        
-        // Clear any buffered output
-        ob_end_clean();
-        
-        // Return success anyway so form redirects
-        http_response_code(200);
-        echo json_encode([
-            'success' => true,
-            'message' => 'Thank you for your submission. We will get back to you soon.',
-            'note' => 'Email delivery pending'
-        ]);
+
+    foreach ($notificationRecipients as $recipient) {
+        if (!$adminSent) {
+            $adminSent = @mail($recipient, $adminSubject, $adminEmailBody, $adminHeaders) || $adminSent;
+        }
+    }
+    if (!$customerSent) {
+        $customerSent = @mail($email, 'Thank You for Contacting Danfrost!', $customerEmailBody, $customerHeaders);
     }
 }
+
+logToTerminal('Enquiry stored; notification status: ' . ($adminSent ? 'sent' : 'not sent') . '.');
+ob_end_clean();
+echo json_encode([
+    'success' => true,
+    'message' => 'Thank you! Your enquiry has been received. We will get back to you soon.',
+    'notification_sent' => $adminSent,
+    'customer_confirmation_sent' => $customerSent,
+]);
 ?>

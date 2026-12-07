@@ -41,11 +41,6 @@ $raw = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!$data) $data = $_POST;
 
-if ($debug) {
-    error_log('[send.php] Raw input: ' . substr($raw, 0, 500), 3, $logFile);
-    error_log('[send.php] Parsed data: ' . json_encode($data), 3, $logFile);
-}
-
 $name        = isset($data['name']) ? trim($data['name']) : '';
 $email       = isset($data['email']) ? trim($data['email']) : '';
 $phone       = isset($data['phone']) ? trim($data['phone']) : '';
@@ -53,17 +48,17 @@ $requirement = isset($data['message']) ? trim($data['message']) : (isset($data['
 $address     = isset($data['address']) ? trim($data['address']) : (isset($data['city']) ? trim($data['city']) : '');
 $subject     = isset($data['subject']) ? trim($data['subject']) : 'Website Enquiry';
 $source      = isset($data['source']) ? trim($data['source']) : ($_SERVER['REQUEST_URI'] ?? 'Website');
+$source      = parse_url($source, PHP_URL_PATH) ?: 'Website';
+$company     = isset($data['company']) ? trim($data['company']) : '';
+$product     = isset($data['product']) ? trim($data['product']) : '';
+$productId   = isset($data['productId']) ? trim((string) $data['productId']) : '';
+$pageUrl     = isset($data['pageUrl']) ? trim($data['pageUrl']) : '';
+$page        = isset($data['page']) ? trim($data['page']) : $source;
 
-$adminEmail = filter_var($config['admin_email'] ?? getenv('ADMIN_EMAIL') ?: 'info@sudarshanfurnishings.com', FILTER_VALIDATE_EMAIL);
 // Validate inputs
 $errors = [];
 if (empty($name)) $errors[] = 'Name is required';
 if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Valid email is required';
-
-if ($debug) {
-    error_log('[send.php] Validation - name: ' . $name . ', email: ' . $email, 3, $logFile);
-    error_log('[send.php] Validation errors: ' . json_encode($errors), 3, $logFile);
-}
 
 if (!empty($errors)) {
     http_response_code(400);
@@ -74,7 +69,39 @@ if (!empty($errors)) {
 // Allow optional message but keep a placeholder for email content
 $requirement = $requirement ?: 'Not provided';
 
-$adminEmail = filter_var($config['admin_email'] ?? getenv('ADMIN_EMAIL') ?: 'info@sudarshanfurnishings.com', FILTER_VALIDATE_EMAIL);
+$adminEmail = filter_var($config['admin_email'] ?? getenv('ADMIN_EMAIL') ?: '', FILTER_VALIDATE_EMAIL);
+$notificationSetting = $config['enquiry_notification_email'] ?? getenv('ENQUIRY_NOTIFICATION_EMAIL') ?: '';
+if (!is_string($notificationSetting) || trim($notificationSetting) === '') {
+    $notificationSetting = is_string($adminEmail) ? $adminEmail : '';
+}
+$notificationRecipients = array_values(array_unique(array_filter(array_map('trim', preg_split('/[,;]+/', $notificationSetting)), function ($recipient) {
+    return filter_var($recipient, FILTER_VALIDATE_EMAIL) !== false;
+})));
+require_once __DIR__ . '/cms-storage.php';
+try {
+    cms_record_enquiry([
+        'name' => $name,
+        'company' => $company,
+        'email' => $email,
+        'phone' => $phone,
+        'subject' => $subject,
+        'product' => $product,
+        'productId' => $productId,
+        'message' => $requirement,
+        'source' => $source,
+        'page' => $page,
+        'pageUrl' => $pageUrl,
+    ]);
+} catch (Throwable $error) {
+    error_log('[Danfrost CMS] Enquiry could not be stored: ' . $error->getMessage());
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Your enquiry could not be saved. Please try again later.',
+    ]);
+    exit;
+}
+
 // --- 3. HTML EMAIL TEMPLATES ---
 $submissionTime = date('Y-m-d H:i:s');
 $clientIP = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
@@ -192,11 +219,9 @@ $smtpSecure = strtolower($config['smtp_secure'] ?? getenv('SMTP_SECURE') ?: 'ssl
 try {
     $fromAddr = $smtpUser ?: $adminEmail;
     if ($smtpHost && $smtpUser && $smtpPass) {
-        // Send Admin
-        if ($adminEmail) {
-            $ok = send_via_smtp($smtpHost, $smtpPort, $smtpUser, $smtpPass, $fromAddr, $adminEmail, "New Enquiry: $name", $adminHtml, true, $smtpSecure, $d1);
-            $sendResults['admin_sent'] = $ok;
-            if (!$ok) $sendResults['errors'][] = "Admin SMTP failed";
+        foreach ($notificationRecipients as $recipient) {
+            $ok = send_via_smtp($smtpHost, $smtpPort, $smtpUser, $smtpPass, $fromAddr, $recipient, "New Enquiry: $name", $adminHtml, true, $smtpSecure, $d1);
+            $sendResults['admin_sent'] = $ok || $sendResults['admin_sent'];
         }
         // Send Visitor
         if ($email && filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -206,7 +231,10 @@ try {
     } else {
         // Fallback to PHP mail()
         $headers = "MIME-Version: 1.0\r\nContent-type:text/html;charset=UTF-8\r\nFrom: $adminEmail\r\nReply-To: $adminEmail";
-        if ($adminEmail) $sendResults['admin_sent'] = @mail($adminEmail, "New Enquiry: $name", $adminHtml, $headers);
+        foreach ($notificationRecipients as $recipient) {
+            $sendResults['admin_sent'] = @mail($recipient, "New Enquiry: $name", $adminHtml, $headers)
+                || $sendResults['admin_sent'];
+        }
         if ($email && filter_var($email, FILTER_VALIDATE_EMAIL)) $sendResults['visitor_sent'] = @mail($email, "Thanks for your enquiry", $visitorHtml, $headers);
     }
 } catch (Exception $e) {
@@ -214,9 +242,9 @@ try {
 }
 
 // --- 5. CRM FORWARDING ---
-$crm_base = $config['crm_base'] ?? getenv('CRM_BASE_URL') ?: 'https://sudarshan.bizpluscrm.com/api/Leads/Website';
-$crm_user = $config['crm_user'] ?? getenv('CRM_USER') ?: 'Website';
-$crm_pass = $config['crm_pass'] ?? getenv('CRM_PASS') ?: 'WebsiteAPI';
+$crm_base = $config['crm_base'] ?? getenv('CRM_BASE_URL') ?: '';
+$crm_user = $config['crm_user'] ?? getenv('CRM_USER') ?: '';
+$crm_pass = $config['crm_pass'] ?? getenv('CRM_PASS') ?: '';
 
 $params = [
     'user' => $crm_user,
@@ -228,8 +256,8 @@ $params = [
     'address' => $address,
 ];
 
-$endpoints = [rtrim($crm_base, '/')];
-if (stripos($crm_base, '/Website') === false) { $endpoints[] = rtrim($crm_base, '/') . '/Website'; }
+$endpoints = $crm_base && $crm_user && $crm_pass ? [rtrim($crm_base, '/')] : [];
+if ($endpoints && stripos($crm_base, '/Website') === false) { $endpoints[] = rtrim($crm_base, '/') . '/Website'; }
 
 $crm_ok = false;
 $attempts = [];

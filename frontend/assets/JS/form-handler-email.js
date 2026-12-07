@@ -10,7 +10,7 @@
     const CONFIG = {
         // Use absolute path for XAMPP - adjust folder name if needed
         apiEndpoint: '/backend/send-email.php',
-        thankYouPage: './thank-you.html'
+        thankYouPage: '/thank-you'
     };
 
     /**
@@ -85,6 +85,9 @@
         } else if (!isValidEmail(data.email.trim())) {
             errors.push('Please enter a valid email address');
         }
+        if (!data.name || !data.name.trim()) {
+            errors.push('Name is required');
+        }
 
         // Phone: allow +91 or leading 0; ensure last 10 digits valid
         const rawPhone = (data.phone || '').toString().trim();
@@ -111,6 +114,7 @@
      */
     function extractFormData(form) {
         const formData = new FormData(form);
+        const query = new URLSearchParams(window.location.search);
         const data = {};
 
         // Try to get data from named inputs
@@ -123,8 +127,22 @@
         data.message = formData.get('message') || form.querySelector('textarea')?.value || '';
         data.subject = formData.get('subject') || form.querySelector('select[name="subject"]')?.value || 
                        form.querySelector('input[name="subject"]')?.value || 'Contact Form Submission';
-
-        console.log('📤 Form data extracted:', data);
+        data.company = formData.get('company') || '';
+        data.product = formData.get('product') || formData.get('productName')
+            || form.dataset.product || query.get('product') || '';
+        const requestedSourcePage = form.dataset.sourcePage || query.get('sourcePage') || '';
+        const sourcePage = /^\/[a-z0-9/_-]+$/i.test(requestedSourcePage)
+            && requestedSourcePage.indexOf('//') === -1
+            && requestedSourcePage.indexOf('..') === -1
+            ? requestedSourcePage
+            : '';
+        data.productId = form.dataset.productId || query.get('productId')
+            || formData.get('product_id') || formData.get('productId') || '';
+        data.source = form.dataset.enquirySource || (data.productId || data.product
+            ? 'Product enquiry'
+            : (form.id === 'contactForm' ? 'Contact Us' : (form.id === 'enquiryForm' ? 'Product enquiry' : (form.name || 'Website form'))));
+        data.page = sourcePage || window.location.pathname;
+        data.pageUrl = window.location.origin + data.page;
         return data;
     }
 
@@ -165,7 +183,7 @@
         event.preventDefault();
 
         const form = event.target;
-        const submitButton = form.querySelector('button[type="submit"]');
+        const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
 
         console.log('Form submission started - OTP verified status:', form.dataset.otpVerified);
 
@@ -214,6 +232,93 @@
         }
     }
 
+    function ensureCompanyField(form) {
+        if (form.querySelector('[name="company"]')
+            || !form.querySelector('input[type="email"]')
+            || !form.querySelector('input[name="name"], input[placeholder*="name" i]')) {
+            return;
+        }
+        const label = document.createElement('label');
+        label.className = 'form-group';
+        const caption = document.createElement('span');
+        caption.textContent = 'Company name (optional)';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = 'company';
+        input.maxLength = 200;
+        input.autocomplete = 'organization';
+        input.placeholder = 'Company name';
+        label.append(caption, input);
+        const productField = form.querySelector('[name="product"]');
+        const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+        const insertBefore = productField ? productField.closest('.form-group, .form-row') : submitButton;
+        if (insertBefore && insertBefore.parentNode === form) {
+            form.insertBefore(label, insertBefore);
+        } else if (submitButton && submitButton.parentNode) {
+            submitButton.parentNode.insertBefore(label, submitButton);
+        } else {
+            form.appendChild(label);
+        }
+    }
+
+    function applyProductContext(form) {
+        const query = new URLSearchParams(window.location.search);
+        const productId = query.get('productId');
+        const productName = query.get('product');
+        const sourcePage = query.get('sourcePage');
+        if (productId) form.dataset.productId = productId;
+        if (productName) form.dataset.product = productName;
+        if (sourcePage && sourcePage.charAt(0) === '/') form.dataset.sourcePage = sourcePage;
+        const productField = form.querySelector('select[name="product"]');
+        if (productField && productName) {
+            const existing = Array.from(productField.options).find(function (option) {
+                return option.value === productName;
+            });
+            if (existing) {
+                productField.value = productName;
+            } else {
+                const option = document.createElement('option');
+                option.value = productName;
+                option.textContent = productName;
+                productField.appendChild(option);
+                productField.value = productName;
+            }
+        }
+    }
+
+    async function handleSpecialFormSubmit(event) {
+        const form = event.target;
+        if (!form || (form.id !== 'enquiryForm' && form.id !== 'contactForm')) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+        const formData = extractFormData(form);
+        const errors = validateFormData(formData);
+        if (form.id !== 'enquiryForm' && form.dataset.otpVerified !== 'true') {
+            errors.push('Please verify your mobile number with OTP');
+        }
+        if (errors.length) {
+            const errorMessage = showMessage(errors.join('\n'), 'error');
+            form.insertBefore(errorMessage, form.firstChild);
+            setTimeout(() => errorMessage.remove(), 5000);
+            return;
+        }
+
+        try {
+            if (submitButton) setButtonLoading(submitButton, true);
+            await submitForm(formData);
+            window.location.href = CONFIG.thankYouPage;
+        } catch (error) {
+            const errorMessage = showMessage(error.message || 'Failed to send your enquiry. Please try again.', 'error');
+            form.insertBefore(errorMessage, form.firstChild);
+            setTimeout(() => errorMessage.remove(), 5000);
+        } finally {
+            if (submitButton) setButtonLoading(submitButton, false);
+        }
+    }
+
     /**
      * Initialize form handlers
      */
@@ -224,13 +329,15 @@
         console.log(`🔍 Found ${forms.length} form(s) on page`);
 
         forms.forEach(form => {
+            applyProductContext(form);
+            ensureCompanyField(form);
             // Skip if already initialized
             if (form.dataset.danfrostInitialized) {
                 console.log('⏭️ Form already initialized:', form.id || form.className);
                 return;
             }
 
-            // enquiry popup and contact form have their own OTP + submit logic — skip entirely
+            // These forms keep their existing OTP controls; submission is handled by the delegated listener.
             if (form.id === 'enquiryForm' || form.id === 'contactForm') {
                 form.dataset.danfrostInitialized = 'true';
                 console.log('⏭️ Skipping ' + form.id + ' (has own handlers)');
@@ -265,6 +372,8 @@
 
         console.log(`✅ Initialized ${forms.length} form(s) with Danfrost email handler`);
     }
+
+    document.addEventListener('submit', handleSpecialFormSubmit, true);
 
     // Initialize when DOM is ready
     if (document.readyState === 'loading') {
@@ -338,8 +447,6 @@
             currentOtp   = String(Math.floor(1000 + Math.random() * 9000));
             const url    = `/backend/send-otp.php?number=${encodeURIComponent(digits)}&message=${encodeURIComponent(currentOtp)}`;
 
-            console.log('Sending OTP to:', digits);
-
             fetch(url)
                 .then(r => {
                     if (!r.ok) {
@@ -348,7 +455,6 @@
                     return r.json();
                 })
                 .then(data => {
-                    console.log('OTP response:', data);
                     if (data && data.success) {
                         sendBtn.style.display    = 'none';
                         otpSection.style.display = 'flex';
@@ -382,7 +488,6 @@
 
         verifyBtn.addEventListener('click', () => {
             const entered = otpInput.value.trim();
-            console.log('Verifying OTP - Entered:', entered, 'Expected:', currentOtp);
             if (!currentOtp) { setStatus('Send OTP first', '#e53e3e'); return; }
             if (entered.length !== 4) { setStatus('Enter the 4-digit OTP', '#e53e3e'); return; }
             if (entered === currentOtp) {
@@ -392,7 +497,6 @@
                 verifyBtn.textContent      = 'Verified';
                 verifyBtn.style.background = '#38a169';
                 resendBtn.style.display    = 'none';
-                console.log('OTP verified successfully! Form can now be submitted.');
             } else {
                 otpInput.value = '';
                 otpInput.focus();

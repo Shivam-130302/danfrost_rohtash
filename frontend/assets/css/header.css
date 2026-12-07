@@ -605,21 +605,30 @@
     display: none !important;
   }
 
-  /* Show navigation */
+  /* Keep the logo and every top-level link in the same layout row. Centering
+     the navigation absolutely made it overlap the logo at laptop widths. */
   .site-navigation {
     display: block !important;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin-left: 0;
+    position: static;
+    flex: 1 1 auto;
+    min-width: 0;
+    transform: none;
+    margin-left: auto;
     z-index: 1050;
   }
 
-  /* Ensure menu is visible with proper spacing */
-  .menu {
+  /* Give the menu the remaining header width so links cannot sit underneath
+     the logo or be clipped at common laptop resolutions. */
+  .main-header .site-navigation ul.menu {
     display: flex !important;
-    gap: 25px;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 0.8vw, 14px);
+  }
+
+  .main-header .site-navigation ul.menu > li > a {
+    padding-right: clamp(6px, 0.8vw, 12px);
+    padding-left: clamp(6px, 0.8vw, 12px);
   }
 
   /* Desktop dropdowns work on hover */

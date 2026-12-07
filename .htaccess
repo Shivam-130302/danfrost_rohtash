@@ -1,5 +1,12 @@
 RewriteEngine On
 
+# Protect CMS JSON storage and uploaded executable files.
+RewriteRule ^backend/data(?:/|$) - [F,L,NC]
+
+# Keep the original HTML files behind the CMS-aware public route.
+RewriteCond %{REQUEST_URI} !^/frontend/(header|footer|cms-page-template)\.html$ [NC]
+RewriteRule ^frontend/([^/]+)\.html$ /$1 [R=301,L,NC]
+
 # ── 1. Redirect /index.html to root /
 RewriteRule ^index\.html$ / [R=301,L]
 
@@ -7,20 +14,33 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_URI} \.html$
 RewriteRule ^([^/]+)\.html$ /$1 [R=301,L]
 
-# ── 3. Serve real files and directories as-is (covers backend/ PHP files)
+# Serve a fresh sitemap from published CMS content on every request.
+RewriteRule ^sitemap\.xml$ backend/sitemap.php [L]
+
+# ── 3. Route the home page before the document-root directory check
+RewriteRule ^$ backend/public-page.php?slug=index [L,QSA]
+
+# Preserve replacement images when media URLs use their physical frontend path.
+RewriteCond %{REQUEST_URI} ^/frontend/(assets|images)/(.*)$
+RewriteCond %{DOCUMENT_ROOT}/frontend/uploads/replacements/%1/%2 -f
+RewriteRule ^frontend/(assets|images)/(.*)$ frontend/uploads/replacements/$1/$2 [L]
+
+# ── 4. Serve real files and directories as-is (covers backend/ PHP files)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# ── 4. Serve root / as frontend/index.html
-RewriteRule ^$ frontend/index.html [L]
+# Serve an administrator-provided replacement before the bundled asset.
+RewriteCond %{REQUEST_URI} ^/(assets|images)/(.*)$
+RewriteCond %{DOCUMENT_ROOT}/frontend/uploads/replacements/%1/%2 -f
+RewriteRule ^(assets|images)/(.*)$ frontend/uploads/replacements/$1/$2 [L]
 
 # ── 5. Rewrite static asset paths to frontend/
-RewriteRule ^(assets|images)/(.*)$ frontend/$1/$2 [L]
+RewriteRule ^(assets|images|uploads)/(.*)$ frontend/$1/$2 [L]
 
-# ── 6. Serve clean URL /page as frontend/page.html
+# ── 6. Route clean page URLs through the CMS
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([^/.]+)$ frontend/$1.html [L]
+RewriteRule ^([^/.]+)$ backend/public-page.php?slug=$1 [L,QSA]
 
-DirectoryIndex index.html
+DirectoryIndex index.php index.html

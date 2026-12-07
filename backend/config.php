@@ -1,28 +1,15 @@
 <?php
-// config.php
-// Lightweight configuration for forwarding form submissions to CRM.
-// Recommended: set environment variables in Hostinger (CRM_BASE_URL, CRM_USER, CRM_PASS, ADMIN_EMAIL)
 
 return [
-    // CRM endpoint base
-    // 'crm_base' => 'https://sudarshan.bizpluscrm.com/api/Leads/Website',
-    // 'crm_user' => 'Website',
-    // 'crm_pass' => 'WebsiteAPI',
-
-    // Admin email (notifications)
-    // 'admin_email' => 'info@sudarshanfurnishings.com',
-
-    'admin_email' => 'rohtash@danfrost.in',
-
-    // SMTP settings (Gmail configuration)
-    'smtp_host' => 'smtp.gmail.com',
-    'smtp_port' => 465,
-    'smtp_user' => 'rohtash@danfrost.in',
-    'smtp_pass' => 'etlw bepv hald xsiz',
-    'smtp_secure' => 'ssl',
-
-    // Enable server-side logging of submissions
+    'crm_base' => getenv('CRM_BASE_URL') ?: '',
+    'crm_user' => getenv('CRM_USER') ?: '',
+    'crm_pass' => getenv('CRM_PASS') ?: '',
+    'admin_email' => getenv('ADMIN_EMAIL') ?: '',
+    'enquiry_notification_email' => getenv('ENQUIRY_NOTIFICATION_EMAIL') ?: '',
+    'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
+    'smtp_port' => (int) (getenv('SMTP_PORT') ?: 465),
+    'smtp_user' => getenv('SMTP_USER') ?: '',
+    'smtp_pass' => getenv('SMTP_PASS') ?: '',
+    'smtp_secure' => getenv('SMTP_SECURE') ?: 'ssl',
     'enable_send_log' => true,
 ];
-
-?>
