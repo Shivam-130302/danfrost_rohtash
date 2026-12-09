@@ -1,5 +1,8 @@
 {
   "version": 2,
+  "env": {
+    "CMS_DATA_DIR": "/tmp/cms-data"
+  },
   "builds": [
     {
       "src": "admin/index.php",
