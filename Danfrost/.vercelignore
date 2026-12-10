@@ -1,0 +1,8 @@
+.git
+node_modules
+backend/env
+backend/*.log
+backend/*.tmp
+backend/*.bak
+frontend/uploads/**/*.tmp
+frontend/uploads/**/*.bak

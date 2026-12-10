@@ -1,0 +1,131 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0",
+      "includeFiles": [
+        "admin/**/*",
+        "backend/**/*",
+        "frontend/**/*"
+      ],
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "^/backend/data(?:/.*)?$",
+      "status": 404
+    },
+    {
+      "src": "^/backend/admin-api\\.php$",
+      "dest": "/api/index.php?route=admin-api"
+    },
+    {
+      "src": "^/backend/public-page\\.php$",
+      "dest": "/api/index.php?route=public-page"
+    },
+    {
+      "src": "^/backend/page-editor-styles\\.php$",
+      "dest": "/api/index.php?route=page-editor-styles"
+    },
+    {
+      "src": "^/backend/sitemap\\.php$",
+      "dest": "/api/index.php?route=sitemap"
+    },
+    {
+      "src": "^/backend/send\\.php$",
+      "dest": "/api/index.php?route=send"
+    },
+    {
+      "src": "^/backend/send-email\\.php$",
+      "dest": "/api/index.php?route=send-email"
+    },
+    {
+      "src": "^/backend/send-otp\\.php$",
+      "dest": "/api/index.php?route=send-otp"
+    },
+    {
+      "src": "^/send-otp\\.php$",
+      "dest": "/api/index.php?route=send-otp"
+    },
+    {
+      "src": "^/backend/.*$",
+      "dest": "/api/index.php?route=not-found"
+    },
+    {
+      "src": "^/api/php\\.ini$",
+      "status": 404
+    },
+    {
+      "src": "^/dev-router\\.php$",
+      "status": 404
+    },
+    {
+      "src": "^/admin/index\\.php$",
+      "status": 308,
+      "dest": "/admin"
+    },
+    {
+      "src": "^/admin/?$",
+      "dest": "/api/index.php?route=admin"
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/api/index.php?route=sitemap"
+    },
+    {
+      "src": "^/assets/css/(.*)$",
+      "dest": "/api/index.php?route=css&path=assets/css/$1"
+    },
+    {
+      "src": "^/frontend/assets/css/(.*)$",
+      "dest": "/api/index.php?route=css&path=frontend/assets/css/$1"
+    },
+    {
+      "src": "^/assets/(.*)$",
+      "dest": "/frontend/assets/$1"
+    },
+    {
+      "src": "^/images/(.*)$",
+      "dest": "/frontend/images/$1"
+    },
+    {
+      "src": "^/uploads/(.*)$",
+      "dest": "/frontend/uploads/$1"
+    },
+    {
+      "src": "^/index\\.html$",
+      "status": 308,
+      "dest": "/"
+    },
+    {
+      "src": "^/([^/.]+)\\.html$",
+      "status": 308,
+      "dest": "/$1"
+    },
+    {
+      "src": "^/frontend/(header|footer|cms-page-template)\\.html$",
+      "status": 404
+    },
+    {
+      "src": "^/frontend/([^/.]+)\\.html$",
+      "status": 308,
+      "dest": "/$1"
+    },
+    {
+      "src": "^/.*\\.php$",
+      "status": 404
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/$",
+      "dest": "/api/index.php?route=public-page&slug=index"
+    },
+    {
+      "src": "^/([^/.]+)$",
+      "dest": "/api/index.php?route=public-page&slug=$1"
+    }
+  ]
+}
