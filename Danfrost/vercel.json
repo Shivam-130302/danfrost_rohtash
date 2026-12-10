@@ -3,11 +3,7 @@
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0",
-      "includeFiles": [
-        "admin/**/*",
-        "backend/**/*",
-        "frontend/**/*"
-      ],
+      "includeFiles": "{admin/**,backend/**,frontend/**}",
       "maxDuration": 30
     }
   },
