@@ -1,1 +1,6 @@
 
+/backend/env
+/backend/data/*.tmp
+/backend/*.log
+/frontend/uploads/*
+!/frontend/uploads/.htaccess

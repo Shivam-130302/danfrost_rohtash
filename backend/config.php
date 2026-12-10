@@ -11,5 +11,5 @@ return [
     'smtp_user' => getenv('SMTP_USER') ?: '',
     'smtp_pass' => getenv('SMTP_PASS') ?: '',
     'smtp_secure' => getenv('SMTP_SECURE') ?: 'ssl',
-    'enable_send_log' => true,
+    'enable_send_log' => getenv('ENABLE_SEND_LOG') === '1',
 ];

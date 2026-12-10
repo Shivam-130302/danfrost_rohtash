@@ -1691,7 +1691,7 @@
             throw new Error(file.name + ' is over the 15 MB source limit.');
         }
         if (sourceExtension === 'svg' || sourceExtension === 'gif') {
-            if (file.size > (sourceExtension === 'svg' ? 1024 * 1024 : 5 * 1024 * 1024)) {
+            if (file.size > (sourceExtension === 'svg' ? 1024 * 1024 : 4 * 1024 * 1024)) {
                 throw new Error(file.name + ' exceeds its file size limit.');
             }
             if (targetMime && mediaMimeForExtension(sourceExtension) !== targetMime) {
@@ -1729,13 +1729,13 @@
             if (targetMime && originalMime !== targetMime) {
                 throw new Error('This browser could not prepare the replacement in the required format.');
             }
-            if (file.size > 5 * 1024 * 1024) {
-                throw new Error(file.name + ' remains over 5 MB after optimization.');
+            if (file.size > 4 * 1024 * 1024) {
+                throw new Error(file.name + ' remains over 4 MB after optimization.');
             }
             return file;
         }
-        if (bestBlob.size > 5 * 1024 * 1024) {
-            throw new Error(file.name + ' remains over 5 MB after optimization.');
+        if (bestBlob.size > 4 * 1024 * 1024) {
+            throw new Error(file.name + ' remains over 4 MB after optimization.');
         }
 
         const extension = targetMime

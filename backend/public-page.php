@@ -22,14 +22,14 @@ if ($previewType !== '' && !in_array($previewType, ['page', 'product', 'category
     exit;
 }
 if ($preview) {
-    $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $isHttps = getenv('VERCEL') === '1' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
     session_set_cookie_params([
         'httponly' => true,
         'secure' => $isHttps,
         'samesite' => 'Strict',
         'path' => '/',
     ]);
-    session_start();
+    cms_start_session();
     if (!isset($_SESSION['cms_user']) || !is_array($_SESSION['cms_user'])) {
         http_response_code(403);
         echo 'Sign in to preview this page.';

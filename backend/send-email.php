@@ -11,7 +11,6 @@ ob_start();
 error_reporting(0); // Suppress all errors from output
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/email-error.log');
 
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type');
@@ -23,10 +22,8 @@ function logToTerminal($message) {
     $timestamp = date('Y-m-d H:i:s');
     $logMessage = "[$timestamp] $message\n";
     
-    // Write to file
-    file_put_contents(__DIR__ . '/form-submissions.log', $logMessage, FILE_APPEND);
-    
-    // Also write to error log for terminal visibility
+    // Vercel functions have ephemeral/read-only application filesystems; use
+    // the platform log stream instead of writing submission data to disk.
     error_log($logMessage);
     
     // DO NOT ECHO - corrupts JSON response

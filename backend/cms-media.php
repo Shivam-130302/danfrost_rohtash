@@ -188,8 +188,9 @@ function cms_media_validate_upload($file, $expectedMime = null)
     }
 
     $fileSize = (int) $file['size'];
-    if ($fileSize < 1 || $fileSize > 5 * 1024 * 1024) {
-        throw new InvalidArgumentException('Raster images must be no larger than 5 MB after optimization.');
+    $maxBytes = getenv('VERCEL') === '1' ? 4 * 1024 * 1024 : 5 * 1024 * 1024;
+    if ($fileSize < 1 || $fileSize > $maxBytes) {
+        throw new InvalidArgumentException('Raster images must be no larger than ' . ($maxBytes / 1024 / 1024) . ' MB after optimization.');
     }
 
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
@@ -221,8 +222,37 @@ function cms_media_validate_upload($file, $expectedMime = null)
     ];
 }
 
-function cms_media_write_uploaded_file($target, $image)
+function cms_media_storage_request($method, $key, $contents = null, $mime = 'application/octet-stream')
 {
+    $base = rtrim((string)getenv('SUPABASE_URL'), '/');
+    $token = (string)getenv('SUPABASE_SERVICE_ROLE_KEY');
+    $bucket = rawurlencode((string)(getenv('SUPABASE_STORAGE_BUCKET') ?: 'cms-media'));
+    if ($base === '' || $token === '') throw new RuntimeException('Supabase Storage is not configured.');
+    $url = $base . '/storage/v1/object/' . $bucket . '/' . implode('/', array_map('rawurlencode', explode('/', ltrim($key, '/'))));
+    $headers = "Authorization: Bearer $token\r\napikey: $token\r\n";
+    if ($method === 'PUT') $headers .= "Content-Type: $mime\r\nx-upsert: true\r\n";
+    $context = stream_context_create(['http'=>['method'=>$method,'header'=>$headers,'content'=>$contents ?? '', 'ignore_errors'=>true,'timeout'=>20]]);
+    $response = @file_get_contents($url, false, $context);
+    $status = 0;
+    foreach (($http_response_header ?? []) as $header) if (preg_match('/^HTTP\/\S+\s+(\d+)/', $header, $m)) $status=(int)$m[1];
+    if ($status < 200 || $status >= 300) throw new RuntimeException('Supabase Storage request failed (' . $status . ').');
+    return $base . '/storage/v1/object/public/' . $bucket . '/' . $key;
+}
+
+function cms_media_storage_delete($key)
+{
+    if (!$key) return;
+    cms_media_storage_request('DELETE', $key);
+}
+
+function cms_media_write_uploaded_file($target, $image, $storageKey = '')
+{
+    if (getenv('VERCEL') === '1' || cms_database_enabled()) {
+        $contents = isset($image['contents']) ? $image['contents'] : file_get_contents($image['tmpName']);
+        if (!is_string($contents)) throw new RuntimeException('Uploaded image could not be read.');
+        $key = $storageKey ?: ('uploads/' . basename($target));
+        return cms_media_storage_request('PUT', $key, $contents, $image['mime']);
+    }
     $directory = dirname($target);
     if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
         throw new RuntimeException('The image directory could not be created.');
@@ -258,6 +288,7 @@ function cms_media_write_uploaded_file($target, $image)
         throw new RuntimeException('The replacement succeeded, but its temporary backup could not be removed.');
     }
     @chmod($target, 0644);
+    return '';
 }
 
 function cms_media_read_alt_text()

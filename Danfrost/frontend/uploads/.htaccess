@@ -1,6 +1,0 @@
-Options -Indexes
-RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phar
-AddType image/svg+xml .svg
-<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|tmp|bak)$">
-    Require all denied
-</FilesMatch>

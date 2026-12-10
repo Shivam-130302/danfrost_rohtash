@@ -1,5 +1,0 @@
-Options -Indexes
-
-<FilesMatch "^(config\.php|cms-storage\.php|cms-pages\.php|cms-media\.php|.*\.log|env|env\.example)$">
-    Require all denied
-</FilesMatch>

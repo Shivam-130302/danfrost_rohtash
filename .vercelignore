@@ -1,0 +1,8 @@
+.git
+.github
+backend/env
+backend/data/*.lock
+backend/*.log
+node_modules
+**/*.tmp
+**/*.bak

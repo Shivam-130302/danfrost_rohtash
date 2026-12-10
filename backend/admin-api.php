@@ -9,14 +9,14 @@ header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 
-$isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+$isHttps = getenv('VERCEL') === '1' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
 session_set_cookie_params([
     'httponly' => true,
     'secure' => $isHttps,
     'samesite' => 'Strict',
     'path' => '/',
 ]);
-session_start();
+cms_start_session();
 
 function cms_json_response($status, $payload)
 {
@@ -249,7 +249,7 @@ function cms_allowed_fields($collection)
         'seo' => ['page', 'title', 'description', 'keywords', 'canonical', 'status'],
         'users' => ['name', 'username', 'email', 'role', 'active', 'password'],
         'settings' => ['siteName', 'logo', 'contactEmail', 'phone', 'address', 'header', 'footer'],
-        'media' => ['filename', 'url', 'type', 'size', 'alt', 'folder', 'width', 'height', 'sourcePath', 'isStatic'],
+        'media' => ['filename', 'url', 'type', 'size', 'alt', 'folder', 'width', 'height', 'sourcePath', 'isStatic', 'storageKey'],
     ];
     return isset($fields[$collection]) ? $fields[$collection] : null;
 }
@@ -574,18 +574,20 @@ function cms_handle_upload($data, $user)
 
     $filename = bin2hex(random_bytes(16)) . '.' . $image['extension'];
     $target = dirname(__DIR__) . '/frontend/uploads/' . $filename;
-    cms_media_write_uploaded_file($target, $image);
+    $storageKey = 'uploads/' . $filename;
+    $storedUrl = cms_media_write_uploaded_file($target, $image, $storageKey);
     $alt = trim((string) ($_POST['alt'] ?? ''));
     $folder = trim((string) ($_POST['folder'] ?? ''));
     if (strlen($alt) > 500 || strlen($folder) > 80) {
-        unlink($target);
+        if ($storedUrl) cms_media_storage_delete($storageKey); elseif (is_file($target)) unlink($target);
         cms_json_response(422, ['error' => 'Alt text must be 500 characters or less and folders 80 characters or less.']);
     }
 
     try {
         $record = cms_save_record('media', [
             'filename' => $filename,
-            'url' => '/uploads/' . $filename,
+            'url' => $storedUrl ?: '/uploads/' . $filename,
+            'storageKey' => $storedUrl ? $storageKey : '',
             'type' => $image['mime'],
             'size' => (string) $image['size'],
             'alt' => $alt,
@@ -594,7 +596,7 @@ function cms_handle_upload($data, $user)
             'height' => (string) $image['height'],
         ]);
     } catch (Throwable $error) {
-        unlink($target);
+        if ($storedUrl) cms_media_storage_delete($storageKey); elseif (is_file($target)) unlink($target);
         throw $error;
     }
     cms_log_activity($user['username'], 'uploaded', $filename);
@@ -623,7 +625,9 @@ function cms_handle_replace_upload($data, $user)
         cms_json_response(422, ['error' => $error->getMessage()]);
     }
     $target = cms_media_resolve_path($record, !empty($record['sourcePath']));
-    cms_media_write_uploaded_file($target, $image);
+    $storageKey = (string)($record['storageKey'] ?? ('uploads/' . $record['filename']));
+    $storedUrl = cms_media_write_uploaded_file($target, $image, $storageKey);
+    if ($storedUrl) { $record['storageKey'] = $storageKey; $record['url'] = $storedUrl; }
     $record['size'] = (string) $image['size'];
     $record['width'] = (string) $image['width'];
     $record['height'] = (string) $image['height'];

@@ -1,8 +1,0 @@
-
-backend/env
-backend/*.log
-backend/*.tmp
-backend/*.bak
-frontend/uploads/**/*.tmp
-frontend/uploads/**/*.bak
-.vercel

@@ -1,7 +1,69 @@
 <?php
 
+function cms_database_enabled()
+{
+    return trim((string) getenv('SUPABASE_DB_URL')) !== '';
+}
+
+function cms_database_connection()
+{
+    static $connection = null;
+    if ($connection instanceof PDO) return $connection;
+    $parts = parse_url((string) getenv('SUPABASE_DB_URL'));
+    if (!$parts || empty($parts['host']) || empty($parts['user']) || empty($parts['path'])) {
+        throw new RuntimeException('SUPABASE_DB_URL must be a valid PostgreSQL connection URL.');
+    }
+    $query = [];
+    parse_str($parts['query'] ?? '', $query);
+    $connection = new PDO(
+        'pgsql:host=' . $parts['host'] . ';port=' . ($parts['port'] ?? 5432) . ';dbname=' . ltrim($parts['path'], '/') . ';sslmode=require',
+        rawurldecode($parts['user']), rawurldecode($parts['pass'] ?? ''),
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
+    );
+    $connection->exec("CREATE TABLE IF NOT EXISTS cms_collections (collection_name text PRIMARY KEY, records jsonb NOT NULL DEFAULT '[]'::jsonb, updated_at timestamptz NOT NULL DEFAULT now())");
+    $connection->exec("CREATE TABLE IF NOT EXISTS cms_storage_lock (lock_id smallint PRIMARY KEY CHECK (lock_id = 1))");
+    $connection->exec("INSERT INTO cms_storage_lock (lock_id) VALUES (1) ON CONFLICT DO NOTHING");
+    $connection->exec("CREATE TABLE IF NOT EXISTS cms_sessions (session_id text PRIMARY KEY, payload text NOT NULL, expires_at timestamptz NOT NULL)");
+    foreach (['cms_collections', 'cms_storage_lock', 'cms_sessions'] as $table) $connection->exec("ALTER TABLE $table ENABLE ROW LEVEL SECURITY");
+    $seed = $connection->prepare("INSERT INTO cms_collections (collection_name, records) VALUES (?, CAST(? AS jsonb)) ON CONFLICT DO NOTHING");
+    foreach (['pages','products','categories','navigation','seo','redirects','settings','media','migrations'] as $name) {
+        $file = __DIR__ . '/data/' . $name . '.json';
+        $records = is_file($file) ? file_get_contents($file) : '[]';
+        if (!is_array(json_decode($records, true))) throw new RuntimeException('Invalid seed data: ' . $name);
+        $seed->execute([$name, $records]);
+    }
+    return $connection;
+}
+
+class CmsDatabaseSessionHandler implements SessionHandlerInterface
+{
+    private $db;
+    public function __construct($db) { $this->db = $db; }
+    public function open(string $path, string $name): bool { return true; }
+    public function close(): bool { return true; }
+    public function read(string $id): string|false {
+        $q = $this->db->prepare('SELECT payload FROM cms_sessions WHERE session_id=? AND expires_at>now()'); $q->execute([$id]);
+        return ($row = $q->fetch()) ? $row['payload'] : '';
+    }
+    public function write(string $id, string $data): bool {
+        $q = $this->db->prepare("INSERT INTO cms_sessions VALUES (?, ?, now()+(? * interval '1 second')) ON CONFLICT (session_id) DO UPDATE SET payload=excluded.payload, expires_at=excluded.expires_at");
+        return $q->execute([$id, $data, (int)ini_get('session.gc_maxlifetime')]);
+    }
+    public function destroy(string $id): bool { $q=$this->db->prepare('DELETE FROM cms_sessions WHERE session_id=?'); return $q->execute([$id]); }
+    public function gc(int $max_lifetime): int|false { return $this->db->exec('DELETE FROM cms_sessions WHERE expires_at<=now()'); }
+}
+
+function cms_start_session()
+{
+    ini_set('session.gc_maxlifetime', '1800');
+    if (cms_database_enabled()) session_set_save_handler(new CmsDatabaseSessionHandler(cms_database_connection()), true);
+    session_start();
+}
+
 function cms_data_directory()
 {
+    if (cms_database_enabled()) return sys_get_temp_dir();
+    if (getenv('VERCEL') === '1') throw new RuntimeException('Set SUPABASE_DB_URL for persistent Vercel storage.');
     $configured = getenv('CMS_DATA_DIR');
     $directory = $configured !== false && $configured !== ''
         ? $configured
@@ -40,6 +102,11 @@ function cms_collection_path($collection)
 
 function cms_with_storage_lock($callback)
 {
+    if (cms_database_enabled()) {
+        $db = cms_database_connection(); $db->beginTransaction();
+        try { $db->query('SELECT lock_id FROM cms_storage_lock WHERE lock_id=1 FOR UPDATE'); $value=$callback(); $db->commit(); return $value; }
+        catch (Throwable $error) { if ($db->inTransaction()) $db->rollBack(); throw $error; }
+    }
     $lockPath = cms_data_directory() . DIRECTORY_SEPARATOR . '.cms.lock';
     $lock = fopen($lockPath, 'c');
     if ($lock === false) {
@@ -62,6 +129,10 @@ function cms_with_storage_lock($callback)
 
 function cms_read_collection_unlocked($collection)
 {
+    if (cms_database_enabled()) {
+        $q=cms_database_connection()->prepare('SELECT records::text AS records FROM cms_collections WHERE collection_name=?'); $q->execute([$collection]);
+        $row=$q->fetch(); return $row ? (json_decode($row['records'], true) ?: []) : [];
+    }
     $path = cms_collection_path($collection);
     if (!is_file($path)) {
         return [];
@@ -78,6 +149,10 @@ function cms_read_collection_unlocked($collection)
 
 function cms_write_collection_unlocked($collection, $records)
 {
+    if (cms_database_enabled()) {
+        $q=cms_database_connection()->prepare('INSERT INTO cms_collections (collection_name,records,updated_at) VALUES (?,CAST(? AS jsonb),now()) ON CONFLICT (collection_name) DO UPDATE SET records=excluded.records,updated_at=now()');
+        $json=json_encode(array_values($records), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE); if ($json===false) throw new RuntimeException('CMS records could not be encoded.'); $q->execute([$collection,$json]); return;
+    }
     $path = cms_collection_path($collection);
     $temporaryPath = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
     $encoded = json_encode(array_values($records), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

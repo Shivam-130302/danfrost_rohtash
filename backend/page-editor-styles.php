@@ -14,7 +14,7 @@ session_set_cookie_params([
     'samesite' => 'Strict',
     'path' => '/',
 ]);
-session_start();
+cms_start_session();
 
 if (!isset($_SESSION['cms_user']) || !is_array($_SESSION['cms_user'])) {
     http_response_code(401);

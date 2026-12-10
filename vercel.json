@@ -1,167 +1,38 @@
 {
-  "version": 2,
-  "env": {
-    "CMS_DATA_DIR": "/tmp/cms-data"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0",
+      "includeFiles": ["admin/**/*", "backend/**/*", "frontend/**/*"],
+      "maxDuration": 30
+    }
   },
-  "builds": [
-    {
-      "src": "admin/index.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "{backend/**,frontend/*.html,frontend/assets/**}"
-      }
-    },
-    {
-      "src": "backend/public-page.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "{backend/**,frontend/*.html,frontend/assets/**}"
-      }
-    },
-    {
-      "src": "backend/admin-api.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "{backend/**,frontend/*.html,frontend/assets/**}"
-      }
-    },
-    {
-      "src": "backend/sitemap.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "{backend/**,frontend/*.html}"
-      }
-    },
-    {
-      "src": "backend/page-editor-styles.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "{backend/**,frontend/*.html,frontend/assets/**}"
-      }
-    },
-    {
-      "src": "backend/send.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "backend/**"
-      }
-    },
-    {
-      "src": "backend/send-email.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "backend/**"
-      }
-    },
-    {
-      "src": "backend/send-otp.php",
-      "use": "vercel-php@0.9.0",
-      "config": {
-        "includeFiles": "backend/**"
-      }
-    },
-    {
-      "src": "admin/*.css",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "admin/*.js",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "frontend/**",
-      "use": "@vercel/static"
-    }
-  ],
   "routes": [
-    {
-      "src": "^/backend/data(?:/.*)?$",
-      "status": 403
-    },
-    {
-      "src": "^/backend/(?:config|cms-storage|cms-pages|cms-media)\\.php$",
-      "status": 403
-    },
-    {
-      "src": "^/backend/(?:env|env\\.example|CMS-SETUP\\.md|.*\\.log)$",
-      "status": 403
-    },
-    {
-      "src": "^/dev-router\\.php$",
-      "status": 403
-    },
-    {
-      "src": "^/(?:.*/)?\\.htaccess$",
-      "status": 403
-    },
-    {
-      "src": "^/package-lock\\.json$",
-      "status": 403
-    },
-    {
-      "src": "^/frontend/uploads/.*\\.(?:php|phtml|php3|php4|php5|php7|phar|tmp|bak)$",
-      "status": 403
-    },
-    {
-      "src": "^/frontend/(?!(?:header|footer|cms-page-template)\\.html$)([^/]+)\\.html$",
-      "status": 301,
-      "headers": {
-        "Location": "/$1"
-      }
-    },
-    {
-      "src": "^/index\\.html$",
-      "status": 301,
-      "headers": {
-        "Location": "/"
-      }
-    },
-    {
-      "src": "^/([^/]+)\\.html$",
-      "status": 301,
-      "headers": {
-        "Location": "/$1"
-      }
-    },
-    {
-      "src": "^/sitemap\\.xml$",
-      "dest": "/backend/sitemap.php"
-    },
-    {
-      "src": "^/$",
-      "dest": "/backend/public-page.php?slug=index"
-    },
-    {
-      "src": "^/admin/?$",
-      "dest": "/admin/index.php"
-    },
-    {
-      "src": "^/admin/index\\.php$",
-      "dest": "/admin/index.php"
-    },
-    {
-      "src": "^/admin/(admin\\.css|admin\\.js|page-editor\\.css)$",
-      "dest": "/admin/$1"
-    },
-    {
-      "src": "^/frontend/(assets|images|uploads)/(.*)$",
-      "dest": "/frontend/$1/$2"
-    },
-    {
-      "src": "^/frontend/(header|footer|cms-page-template)\\.html$",
-      "dest": "/frontend/$1.html"
-    },
-    {
-      "src": "^/(assets|images|uploads)/(.*)$",
-      "dest": "/frontend/$1/$2"
-    },
-    {
-      "src": "^/backend/(public-page|admin-api|sitemap|page-editor-styles|send|send-email|send-otp)\\.php$",
-      "dest": "/backend/$1.php"
-    },
-    {
-      "src": "^/([^/.]+)$",
-      "dest": "/backend/public-page.php?slug=$1"
-    }
+    { "src": "^/backend/data(?:/.*)?$", "status": 404 },
+    { "src": "^/backend/admin-api\\.php$", "dest": "/api/index.php?route=admin-api" },
+    { "src": "^/backend/public-page\\.php$", "dest": "/api/index.php?route=public-page" },
+    { "src": "^/backend/page-editor-styles\\.php$", "dest": "/api/index.php?route=page-editor-styles" },
+    { "src": "^/backend/sitemap\\.php$", "dest": "/api/index.php?route=sitemap" },
+    { "src": "^/backend/send\\.php$", "dest": "/api/index.php?route=send" },
+    { "src": "^/backend/send-email\\.php$", "dest": "/api/index.php?route=send-email" },
+    { "src": "^/backend/send-otp\\.php$", "dest": "/api/index.php?route=send-otp" },
+    { "src": "^/backend/.*$", "dest": "/api/index.php?route=not-found" },
+    { "src": "^/api/php\\.ini$", "status": 404 },
+    { "src": "^/dev-router\\.php$", "status": 404 },
+    { "src": "^/admin/?$", "dest": "/api/index.php?route=admin" },
+    { "src": "^/sitemap\\.xml$", "dest": "/api/index.php?route=sitemap" },
+    { "src": "^/assets/css/(.*)$", "dest": "/api/index.php?route=css&path=assets/css/$1" },
+    { "src": "^/frontend/assets/css/(.*)$", "dest": "/api/index.php?route=css&path=frontend/assets/css/$1" },
+    { "src": "^/assets/(.*)$", "dest": "/frontend/assets/$1" },
+    { "src": "^/images/(.*)$", "dest": "/frontend/images/$1" },
+    { "src": "^/uploads/(.*)$", "dest": "/frontend/uploads/$1" },
+    { "src": "^/index\\.html$", "status": 308, "dest": "/" },
+    { "src": "^/([^/.]+)\\.html$", "status": 308, "dest": "/$1" },
+    { "src": "^/frontend/(header|footer|cms-page-template)\\.html$", "status": 404 },
+    { "src": "^/frontend/([^/.]+)\\.html$", "status": 308, "dest": "/$1" },
+    { "src": "^/.*\\.php$", "status": 404 },
+    { "handle": "filesystem" },
+    { "src": "^/$", "dest": "/api/index.php?route=public-page&slug=index" },
+    { "src": "^/([^/.]+)$", "dest": "/api/index.php?route=public-page&slug=$1" }
   ]
 }
