@@ -13,13 +13,35 @@ function cms_database_connection()
     if (!$parts || empty($parts['host']) || empty($parts['user']) || empty($parts['path'])) {
         throw new RuntimeException('SUPABASE_DB_URL must be a valid PostgreSQL connection URL.');
     }
-    $query = [];
-    parse_str($parts['query'] ?? '', $query);
-    $connection = new PDO(
-        'pgsql:host=' . $parts['host'] . ';port=' . ($parts['port'] ?? 5432) . ';dbname=' . ltrim($parts['path'], '/') . ';sslmode=require',
-        rawurldecode($parts['user']), rawurldecode($parts['pass'] ?? ''),
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-    );
+    
+$query = [];
+parse_str($parts['query'] ?? '', $query);
+
+// Extract the Neon endpoint ID from the hostname.
+$endpointId = explode('.', $parts['host'])[0];
+
+// Remove the pooler suffix if present.
+$endpointId = preg_replace('/-pooler$/', '', $endpointId);
+
+// Older PostgreSQL clients can identify the Neon endpoint
+// by including it in the password field.
+$password = 'endpoint=' . $endpointId . ';' .
+    rawurldecode($parts['pass'] ?? '');
+
+$connection = new PDO(
+    'pgsql:host=' . $parts['host'] .
+    ';port=' . ($parts['port'] ?? 5432) .
+    ';dbname=' . ltrim($parts['path'], '/') .
+    ';sslmode=require',
+    rawurldecode($parts['user']),
+    $password,
+    [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+    ]
+);
+
+
     $connection->exec("CREATE TABLE IF NOT EXISTS cms_collections (collection_name text PRIMARY KEY, records jsonb NOT NULL DEFAULT '[]'::jsonb, updated_at timestamptz NOT NULL DEFAULT now())");
     $connection->exec("CREATE TABLE IF NOT EXISTS cms_storage_lock (lock_id smallint PRIMARY KEY CHECK (lock_id = 1))");
     $connection->exec("INSERT INTO cms_storage_lock (lock_id) VALUES (1) ON CONFLICT DO NOTHING");
