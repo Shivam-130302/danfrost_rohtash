@@ -17,14 +17,14 @@ function cms_database_connection()
 $query = [];
 parse_str($parts['query'] ?? '', $query);
 
+
 // Extract the Neon endpoint ID from the hostname.
 $endpointId = explode('.', $parts['host'])[0];
 
 // Remove the pooler suffix if present.
 $endpointId = preg_replace('/-pooler$/', '', $endpointId);
 
-// Older PostgreSQL clients can identify the Neon endpoint
-// by including it in the password field.
+// Add the endpoint ID to the password for older PostgreSQL clients.
 $password = 'endpoint=' . $endpointId . ';' .
     rawurldecode($parts['pass'] ?? '');
 
