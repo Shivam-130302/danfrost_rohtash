@@ -48,7 +48,7 @@ $connection = new PDO(
     $connection->exec("CREATE TABLE IF NOT EXISTS cms_sessions (session_id text PRIMARY KEY, payload text NOT NULL, expires_at timestamptz NOT NULL)");
     foreach (['cms_collections', 'cms_storage_lock', 'cms_sessions'] as $table) $connection->exec("ALTER TABLE $table ENABLE ROW LEVEL SECURITY");
     $seed = $connection->prepare("INSERT INTO cms_collections (collection_name, records) VALUES (?, CAST(? AS jsonb)) ON CONFLICT DO NOTHING");
-    foreach (['pages','products','categories','navigation','seo','redirects','settings','media','migrations'] as $name) {
+    foreach (['pages','products','categories','navigation','seo','redirects','settings','media','migrations','users'] as $name) {
         $file = __DIR__ . '/data/' . $name . '.json';
         $records = is_file($file) ? file_get_contents($file) : '[]';
         if (!is_array(json_decode($records, true))) throw new RuntimeException('Invalid seed data: ' . $name);

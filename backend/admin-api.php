@@ -723,14 +723,15 @@ try {
 
     if ($action === 'bootstrap') {
         $user = cms_current_user();
+        $hasEnvAdmin = getenv('ADMIN_USERNAME') !== false
+            && getenv('ADMIN_USERNAME') !== ''
+            && getenv('ADMIN_PASSWORD_HASH') !== false
+            && getenv('ADMIN_PASSWORD_HASH') !== '';
         cms_json_response(200, [
             'csrf' => $_SESSION['cms_csrf'],
             'user' => $user,
             'siteOrigin' => cms_site_origin(),
-            'configured' => getenv('ADMIN_USERNAME') !== false
-                && getenv('ADMIN_USERNAME') !== ''
-                && getenv('ADMIN_PASSWORD_HASH') !== false
-                && getenv('ADMIN_PASSWORD_HASH') !== '',
+            'configured' => $hasEnvAdmin || count(cms_read_collection('users')) > 0,
         ]);
     }
 

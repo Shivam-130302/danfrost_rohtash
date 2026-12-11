@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    { "src": "admin/index.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/admin-api.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/public-page.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/sitemap.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/page-editor-styles.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/send.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/send-email.php", "use": "vercel-php@0.7.1" },
+    { "src": "backend/send-otp.php", "use": "vercel-php@0.7.1" },
+    { "src": "admin/*.css", "use": "@vercel/static" },
+    { "src": "admin/*.js", "use": "@vercel/static" },
+    { "src": "frontend/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "^/backend/data(?:/.*)?$", "status": 403 },
+    { "src": "^/backend/(?:config|cms-storage|cms-pages|cms-media)\\.php$", "status": 403 },
+    { "src": "^/backend/(?:env(?:\\.example)?|.*\\.log|CMS-SETUP\\.md)$", "status": 403 },
+    { "src": "^/(?:\\.htaccess|dev-router\\.php|README\\.md|package-lock\\.json)$", "status": 403 },
+    { "src": "^/frontend/uploads/\\.htaccess$", "status": 403 },
+
+    { "src": "^/frontend/(?!(?:header|footer|cms-page-template)\\.html$)([^/]+)\\.html$", "status": 301, "headers": { "Location": "/$1" } },
+    { "src": "^/index\\.html$", "status": 301, "headers": { "Location": "/" } },
+    { "src": "^/([^/]+)\\.html$", "status": 301, "headers": { "Location": "/$1" } },
+
+    { "src": "^/sitemap\\.xml$", "dest": "/backend/sitemap.php" },
+    { "src": "^/admin/?$", "dest": "/admin/index.php" },
+    { "src": "^/admin/(.+)$", "dest": "/admin/$1" },
+
+    { "src": "^/backend/(admin-api|public-page|sitemap|page-editor-styles|send|send-email|send-otp)\\.php$", "dest": "/backend/$1.php" },
+
+    { "src": "^/frontend/(.*)$", "dest": "/frontend/$1" },
+    { "src": "^/(assets|images|uploads)/(.*)$", "dest": "/frontend/$1/$2" },
+
+    { "src": "^/$", "dest": "/backend/public-page.php?slug=index" },
+    { "src": "^/([^/.]+)$", "dest": "/backend/public-page.php?slug=$1" }
+  ]
+}
