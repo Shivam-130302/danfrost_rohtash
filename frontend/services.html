@@ -621,7 +621,7 @@
 
                 currentOtp = String(Math.floor(1000 + Math.random() * 9000));
 
-                fetch('./send-otp.php?number=' + digits + '&message=' + encodeURIComponent(currentOtp))
+                fetch('/backend/send-otp.php?number=' + digits + '&message=' + encodeURIComponent(currentOtp))
                     .then(function(res) { return res.json(); })
                     .then(function(data) {
                         if (data && data.success) {

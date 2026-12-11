@@ -63,6 +63,12 @@ class CmsDatabaseSessionHandler implements SessionHandlerInterface
     public function __construct($db) { $this->db = $db; }
     public function open(string $path, string $name): bool { return true; }
     public function close(): bool { return true; }
+    public function create_sid(): string { return bin2hex(random_bytes(32)); }
+    public function validateId(string $id): bool {
+        if (!preg_match('/\A[a-f0-9]{64}\z/i', $id)) return false;
+        $q=$this->db->prepare('SELECT 1 FROM cms_sessions WHERE session_id=? AND expires_at>now()');
+        $q->execute([$id]); return (bool)$q->fetchColumn();
+    }
     public function read(string $id): string|false {
         $q = $this->db->prepare('SELECT payload FROM cms_sessions WHERE session_id=? AND expires_at>now()'); $q->execute([$id]);
         return ($row = $q->fetch()) ? $row['payload'] : '';
