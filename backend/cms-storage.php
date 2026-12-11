@@ -18,15 +18,12 @@ $query = [];
 parse_str($parts['query'] ?? '', $query);
 
 
-// Extract the Neon endpoint ID from the hostname.
-$endpointId = explode('.', $parts['host'])[0];
-
-// Remove the pooler suffix if present.
-$endpointId = preg_replace('/-pooler$/', '', $endpointId);
-
-// Add the endpoint ID to the password for older PostgreSQL clients.
-$password = 'endpoint=' . $endpointId . ';' .
-    rawurldecode($parts['pass'] ?? '');
+$password = rawurldecode($parts['pass'] ?? '');
+if (stripos($parts['host'], '.neon.tech') !== false) {
+    // Extract the Neon endpoint ID from the hostname for older PostgreSQL clients.
+    $endpointId = preg_replace('/-pooler$/', '', explode('.', $parts['host'])[0]);
+    $password = 'endpoint=' . $endpointId . ';' . $password;
+}
 
 $connection = new PDO(
     'pgsql:host=' . $parts['host'] .
